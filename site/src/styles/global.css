@@ -76,3 +76,6 @@
     .prose-ar em { color: #6B6760; font-size: 14px; font-style: normal; display: inline-block; }
     .prose-ar hr { border: 0; border-top: 1px solid #D9D5CC; margin: 2.4em 0 1.4em; }
     .prose-ar > p:first-child { font-size: 19px; line-height: 1.9; background: #fff; border: 1px solid #D9D5CC; padding: 18px 22px; }
+
+/* Latin like "2D": the Arabic fonts draw digits smaller than Latin capitals */
+.lat { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; unicode-bidi: isolate; }
