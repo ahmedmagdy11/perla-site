@@ -1,0 +1,779 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perla Interior Finishing — سيب التفاصيل علينا</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cobalt-accent': '#0B3A82',
+        'on-cobalt-accent': '#FFFFFF',
+        'cobalt-hover': '#082C66',
+        'stone-background': '#F5F4F0',
+        'on-stone-background': '#15171C',
+        'stone-surface': '#E3E0D8',
+        'on-stone-surface': '#15171C',
+        'ink-charcoal': '#15171C',
+        'on-ink-charcoal': '#F5F4F0',
+        'hairline-muted': '#8F8B83',
+        'text-muted': '#615E57',
+        'surface-white': '#FFFFFF',
+        'on-surface-white': '#15171C',
+        cobalt: '#0B3A82', 'perla-light': '#A9C8F6', stone: '#F5F4F0', 'stone-2': '#E3E0D8', ink: '#15171C', hair: '#8F8B83', muted: '#615E57',
+      },
+      borderRadius: { 'none': '0px', 'DEFAULT': '0px', 'sm': '2px' },
+      spacing: {
+        'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px',
+        'gutter-xl': '32px', 'section': '80px', 'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'stat': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['72px', { lineHeight: '84px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-brand-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'stat-num': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'stat-num-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    html { scroll-behavior: smooth; }
+    
+    .chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip span { transition: background-color .12s, color .12s, border-color .12s; }
+    .chip input:checked + span { background: #15171C; color: #F5F4F0; border-color: #15171C; }
+    .chip input:focus-visible + span { outline: 2px solid #0B3A82; outline-offset: 2px; }
+    .tier input:checked + div { border-color: #0B3A82; box-shadow: inset 0 0 0 1px #0B3A82; background: #fff; }
+    .g-chip { padding: 6px 14px; border: 1px solid #C9C5BD; font-size: 13px; font-weight: 600; transition: background .2s, color .2s, border-color .2s; }
+    .g-chip:hover { border-color: #0B3A82; }
+    .g-chip.is-on { background: #0B3A82; border-color: #0B3A82; color: #fff; }
+    .g-item[hidden] { display: none; }
+    .tier input:checked + div .tier-dot { background: #0B3A82; border-color: #0B3A82; }
+    .tier input:focus-visible + div { outline: 2px solid #0B3A82; outline-offset: 2px; }
+    input[type=range] { accent-color: #0B3A82; }
+    input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .seg { transition: flex-basis .35s cubic-bezier(.2,0,0,1); }
+  
+  </style>
+</head>
+<body class="bg-stone-background text-on-stone-background font-body antialiased selection:bg-cobalt-accent selection:text-on-cobalt-accent">
+  <div class="min-h-screen flex flex-col pb-[76px] lg:pb-0">
+
+    <!-- 1. HEADER -->
+    <header class="border-b border-hairline-muted bg-stone-background sticky top-0 z-30">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
+        <a href="#" class="block" aria-label="Perla Interior Finishing — الرئيسية">
+          <img src="brand/perla-logo-navy.png" alt="Perla — سيب التفاصيل علينا" class="h-16 md:h-20 w-auto block">
+        </a>
+        <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#services" class="font-label text-label-lg hover:text-cobalt-accent transition-colors">خدماتنا</a>
+          <a href="#projects" class="font-label text-label-lg hover:text-cobalt-accent transition-colors">أعمالنا</a>
+          <a href="#calculator" class="font-label text-label-lg hover:text-cobalt-accent transition-colors">احسب السعر</a>
+          <a href="#articles" class="font-label text-label-lg hover:text-cobalt-accent transition-colors">مقالات</a>
+          <a href="#contact" class="font-label text-label-lg hover:text-cobalt-accent transition-colors">تواصل</a>
+        </nav>
+        <a href="https://wa.me/201029046766?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8" target="_blank" rel="noopener" class="hidden lg:inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-cobalt-accent text-on-cobalt-accent hover:bg-cobalt-hover transition-colors gap-2">
+          <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] shrink-0" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span class="font-label text-label-lg">واتساب</span>
+        </a>
+        <button type="button" id="menuBtn" class="lg:hidden w-12 h-12 flex items-center justify-center border border-hairline-muted" aria-label="القائمة" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+      <nav id="mobileMenu" aria-label="قائمة الموبايل" class="lg:hidden hidden border-t border-hairline-muted bg-stone-background">
+        <div class="px-gutter-lg py-gutter-sm flex flex-col">
+          <a href="#services" class="py-4 border-b border-hairline-muted font-headline text-[18px] flex justify-between items-center">خدماتنا<span class="material-symbols-outlined text-text-muted" aria-hidden="true">arrow_back</span></a>
+          <a href="#projects" class="py-4 border-b border-hairline-muted font-headline text-[18px] flex justify-between items-center">أعمالنا<span class="material-symbols-outlined text-text-muted" aria-hidden="true">arrow_back</span></a>
+          <a href="#calculator" class="py-4 border-b border-hairline-muted font-headline text-[18px] flex justify-between items-center">احسب السعر<span class="material-symbols-outlined text-text-muted" aria-hidden="true">arrow_back</span></a>
+          <a href="#articles" class="py-4 border-b border-hairline-muted font-headline text-[18px] flex justify-between items-center">مقالات<span class="material-symbols-outlined text-text-muted" aria-hidden="true">arrow_back</span></a>
+          <a href="#contact" class="py-4 font-headline text-[18px] flex justify-between items-center">تواصل<span class="material-symbols-outlined text-text-muted" aria-hidden="true">arrow_back</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO -->
+      <section class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin pt-gutter-lg pb-gutter-xl lg:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-12 items-center">
+          <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md lg:gap-gutter-lg order-1">
+            <div class="flex flex-col items-start gap-gutter-sm">
+              <span dir="ltr" class="font-label text-label-lg tracking-[0.2em] uppercase text-cobalt-accent">Perla Interior Finishing</span>
+              <h1 class="font-display text-display-brand-mobile md:text-display-brand leading-tight text-balance">سيب التفاصيل علينا</h1>
+            </div>
+            <p class="font-body text-body-lg text-text-muted max-w-prose">تصميم وتشطيب وفرش للشقق والفيلات والدوبلكس والعيادات والمحلات في القاهرة الجديدة وأكتوبر والشيخ زايد. معاينة مجانية ومقايسة واضحة لكل مرحلة.</p>
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm">
+              <a href="#calculator" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-cobalt-accent text-on-cobalt-accent hover:bg-cobalt-hover transition-colors">
+                <span class="font-label text-label-lg">احسب سعر تشطيب شقتك</span>
+              </a>
+              <a href="https://wa.me/201029046766?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-cobalt-accent border-b border-cobalt-accent pb-1">
+                <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] shrink-0" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                <span>كلمنا على واتساب</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-7 order-2">
+            <div class="border border-hairline-muted overflow-hidden bg-stone-surface">
+              <img src="images/work/living-01.webp" srcset="images/work/living-01-sm.webp 640w, images/work/living-01.webp 1280w" sizes="(min-width:1024px) 58vw, 100vw" width="1280" height="938" alt="تصميم ريسبشن مودرن من تصميمات Perla" fetchpriority="high" class="w-full h-[240px] sm:h-[340px] md:h-[460px] lg:h-[540px] object-cover block">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. NUMBERS -->
+      <section class="border-y border-hairline-muted">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin">
+          <div class="grid grid-cols-3 divide-x divide-x-reverse divide-hairline-muted">
+            <div class="py-gutter-md md:py-gutter-xl px-2 md:pl-gutter-xl flex flex-col items-center md:items-start text-center md:text-right gap-1 md:gap-gutter-xs">
+              <span class="md:hidden font-stat text-[26px] leading-none tabular-nums">+50</span>
+              <span class="md:hidden font-body text-[13px] text-text-muted">وحدة متشطبة</span>
+              <span class="hidden md:block font-stat text-stat-num tabular-nums">+50 وحدة متشطبة</span>
+              <span class="hidden md:block font-body text-body-sm text-text-muted">شقق وفيلات ودوبلكس وعيادات ومحلات</span>
+            </div>
+            <div class="py-gutter-md md:py-gutter-xl px-2 md:px-gutter-xl flex flex-col items-center md:items-start text-center md:text-right gap-1 md:gap-gutter-xs">
+              <span class="md:hidden font-stat text-[26px] leading-none tabular-nums">7</span>
+              <span class="md:hidden font-body text-[13px] text-text-muted">سنين خبرة</span>
+              <span class="hidden md:block font-stat text-stat-num tabular-nums">7 سنين خبرة</span>
+              <span class="hidden md:block font-body text-body-sm text-text-muted">في التصميم والتشطيب والفرش</span>
+            </div>
+            <div class="py-gutter-md md:py-gutter-xl px-2 md:pr-gutter-xl flex flex-col items-center md:items-start text-center md:text-right gap-1 md:gap-gutter-xs">
+              <span class="md:hidden font-stat text-[26px] leading-none tabular-nums">سنة</span>
+              <span class="md:hidden font-body text-[13px] text-text-muted">ضمان</span>
+              <span class="hidden md:block font-stat text-stat-num tabular-nums">ضمان سنة</span>
+              <span class="hidden md:block font-body text-body-sm text-text-muted">على أي عيب من شغلنا، وصيانة وقت ما تحتاج</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SERVICES -->
+      <section id="services" class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-text-muted">نطاق العمل</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">خدماتنا الهندسية</h2>
+            </div>
+            <div class="border-t border-hairline-muted">
+              <a href="#calculator" class="group py-gutter-lg border-b border-hairline-muted flex items-center justify-between gap-gutter-md hover:bg-stone-surface px-gutter-sm transition-colors">
+                <div class="flex items-baseline gap-gutter-lg">
+                  <span class="font-stat text-title-lg text-text-muted tabular-nums">01</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-sm group-hover:text-cobalt-accent transition-colors">تشطيب شقق ودوبلكس</h3>
+                    <p class="font-body text-body-md text-text-muted">من الطوب الأحمر لحد التسليم على المفتاح: سباكة وكهرباء ومحارة وجبسبورد وسيراميك ونقاشة.</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-title-lg group-hover:text-cobalt-accent shrink-0" aria-hidden="true">arrow_back</span>
+              </a>
+              <a href="#calculator" class="group py-gutter-lg border-b border-hairline-muted flex items-center justify-between gap-gutter-md hover:bg-stone-surface px-gutter-sm transition-colors">
+                <div class="flex items-baseline gap-gutter-lg">
+                  <span class="font-stat text-title-lg text-text-muted tabular-nums">02</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-sm group-hover:text-cobalt-accent transition-colors">تشطيب فيلات</h3>
+                    <p class="font-body text-body-md text-text-muted">تنفيذ متكامل للمساحات الداخلية بنفس الإشراف والالتزام بالمواعيد.</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-title-lg group-hover:text-cobalt-accent shrink-0" aria-hidden="true">arrow_back</span>
+              </a>
+              <a href="#calculator" class="group py-gutter-lg border-b border-hairline-muted flex items-center justify-between gap-gutter-md hover:bg-stone-surface px-gutter-sm transition-colors">
+                <div class="flex items-baseline gap-gutter-lg">
+                  <span class="font-stat text-title-lg text-text-muted tabular-nums">03</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-sm group-hover:text-cobalt-accent transition-colors">تشطيب عيادات ومحلات تجارية</h3>
+                    <p class="font-body text-body-md text-text-muted">تجهيز عملي للمساحات الطبية والتجارية بالخامات المناسبة لكل نشاط.</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-title-lg group-hover:text-cobalt-accent shrink-0" aria-hidden="true">arrow_back</span>
+              </a>
+              <a href="#calculator" class="group py-gutter-lg border-b border-hairline-muted flex items-center justify-between gap-gutter-md hover:bg-stone-surface px-gutter-sm transition-colors">
+                <div class="flex items-baseline gap-gutter-lg">
+                  <span class="font-stat text-title-lg text-text-muted tabular-nums">04</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-sm group-hover:text-cobalt-accent transition-colors">تصميم وفرش</h3>
+                    <p class="font-body text-body-md text-text-muted">تصميم 2D و3D قبل التنفيذ، وفرش الوحدة بعد التشطيب لحد ما تبقى جاهزة للسكن.</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-title-lg group-hover:text-cobalt-accent shrink-0" aria-hidden="true">arrow_back</span>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="border border-hairline-muted overflow-hidden bg-stone-surface">
+              <img src="images/work/bath-01.webp" srcset="images/work/bath-01-sm.webp 640w, images/work/bath-01.webp 1280w" sizes="(min-width:1024px) 40vw, 100vw" width="1280" height="852" alt="تصميم حمام مودرن بإضاءة مخفية من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-[420px] lg:h-[560px] object-cover block">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4b. HOW WE WORK -->
+      <section id="how" class="border-t border-hairline-muted py-gutter-xl lg:py-section">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-text-muted">إزاي بنشتغل</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">التشطيب على 3 مراحل</h2>
+            </div>
+            <p class="font-body text-body-md text-text-muted max-w-md">كل مرحلة ليها مقايسة وسعر واضح، وتقدر تتعاقد على مرحلة واحدة أو على الشقة كلها.</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-hairline-muted border-y border-hairline-muted lg:py-gutter-xl">
+            <div class="py-gutter-lg lg:py-0 lg:px-gutter-xl flex flex-col gap-gutter-sm">
+              <span class="font-stat text-headline-md text-cobalt-accent tabular-nums">01</span>
+              <h3 class="font-headline text-headline-sm">التأسيس</h3>
+              <p class="font-body text-body-md text-text-muted">سباكة وكهرباء وتهوية ومحارة، وأي تعديلات معمارية محتاجها المكان.</p>
+            </div>
+            <div class="py-gutter-lg lg:py-0 lg:px-gutter-xl flex flex-col gap-gutter-sm">
+              <span class="font-stat text-headline-md text-cobalt-accent tabular-nums">02</span>
+              <h3 class="font-headline text-headline-sm">الأرضيات والأسقف</h3>
+              <p class="font-body text-body-md text-text-muted">جبسبورد، وسيراميك أو بورسلين للأرضيات والحوائط، أو HDF وSPC حسب الاستخدام.</p>
+            </div>
+            <div class="py-gutter-lg lg:py-0 lg:px-gutter-xl flex flex-col gap-gutter-sm">
+              <span class="font-stat text-headline-md text-cobalt-accent tabular-nums">03</span>
+              <h3 class="font-headline text-headline-sm">التشطيب النهائي</h3>
+              <p class="font-body text-body-md text-text-muted">نقاشة وأبواب وشبابيك، وتركيب وتشطيب الكهرباء والسباكة.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="bg-stone-surface p-gutter-lg flex items-start gap-gutter-md"><span class="material-symbols-outlined text-title-lg text-cobalt-accent" aria-hidden="true">location_on</span><div><p class="font-title text-title-md">معاينة مجانية</p><p class="font-body text-body-sm text-text-muted">بنعاين الوحدة ونعملك مقايسة قبل أي اتفاق.</p></div></div>
+            <div class="bg-stone-surface p-gutter-lg flex items-start gap-gutter-md"><span class="material-symbols-outlined text-title-lg text-cobalt-accent" aria-hidden="true">design_services</span><div><p class="font-title text-title-md">التصميم بيتخصم</p><p class="font-body text-body-sm text-text-muted">تصميم 2D أو 3D بسعر منفصل، وبيتخصم من قيمة التعاقد لو كملنا التنفيذ.</p></div></div>
+            <div class="bg-stone-surface p-gutter-lg flex items-start gap-gutter-md"><span class="material-symbols-outlined text-title-lg text-cobalt-accent" aria-hidden="true">verified</span><div><p class="font-title text-title-md">ضمان سنة وصيانة</p><p class="font-body text-body-sm text-text-muted">ضمان على أي عيب من شغلنا، وصيانة في أي وقت تطلبها.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. BEFORE / AFTER -->
+      <section id="projects" class="border-t border-hairline-muted py-gutter-xl lg:py-section">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-text-muted">تصميمات 3D</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">من تصميماتنا</h2>
+            </div>
+            <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="تصفية التصميمات"><button type="button" data-filter="all" class="g-chip is-on">الكل</button><button type="button" data-filter="living" class="g-chip">ريسبشن ومعيشة</button><button type="button" data-filter="bedroom" class="g-chip">غرف نوم</button><button type="button" data-filter="bath" class="g-chip">حمامات</button><button type="button" data-filter="kitchen" class="g-chip">مطابخ</button><button type="button" data-filter="office" class="g-chip">مكتب وتلفزيون</button></div>
+          </div>
+          <div id="gallery" class="columns-2 lg:columns-3 gap-gutter-md">
+            <button type="button" data-cat="living" data-full="images/work/living-01.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/living-01-sm.webp" width="640" height="469" alt="تصميم ريسبشن ومعيشة من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="bedroom" data-full="images/work/bedroom-01.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/bedroom-01-sm.webp" width="640" height="426" alt="تصميم غرف نوم من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="bath" data-full="images/work/bath-01.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/bath-01-sm.webp" width="640" height="426" alt="تصميم حمامات من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="kitchen" data-full="images/work/kitchen-01.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/kitchen-01-sm.webp" width="640" height="469" alt="تصميم مطابخ من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="living" data-full="images/work/living-02.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/living-02-sm.webp" width="640" height="469" alt="تصميم ريسبشن ومعيشة من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="bedroom" data-full="images/work/bedroom-02.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/bedroom-02-sm.webp" width="640" height="426" alt="تصميم غرف نوم من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="bath" data-full="images/work/bath-02.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/bath-02-sm.webp" width="640" height="480" alt="تصميم حمامات من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="living" data-full="images/work/living-03.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/living-03-sm.webp" width="640" height="469" alt="تصميم ريسبشن ومعيشة من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="kitchen" data-full="images/work/kitchen-02.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/kitchen-02-sm.webp" width="640" height="469" alt="تصميم مطابخ من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="bedroom" data-full="images/work/bedroom-03.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/bedroom-03-sm.webp" width="640" height="426" alt="تصميم غرف نوم من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="living" data-full="images/work/living-04.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/living-04-sm.webp" width="640" height="469" alt="تصميم ريسبشن ومعيشة من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="office" data-full="images/work/office-01.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/office-01-sm.webp" width="640" height="426" alt="تصميم مكتب وتلفزيون من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="bath" data-full="images/work/bath-03.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/bath-03-sm.webp" width="320" height="640" alt="تصميم حمامات من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="living" data-full="images/work/living-05.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/living-05-sm.webp" width="640" height="469" alt="تصميم ريسبشن ومعيشة من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="bedroom" data-full="images/work/bedroom-04.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/bedroom-04-sm.webp" width="640" height="426" alt="تصميم غرف نوم من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="kitchen" data-full="images/work/kitchen-03.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/kitchen-03-sm.webp" width="640" height="469" alt="تصميم مطابخ من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="living" data-full="images/work/living-06.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/living-06-sm.webp" width="640" height="469" alt="تصميم ريسبشن ومعيشة من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="office" data-full="images/work/office-02.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/office-02-sm.webp" width="640" height="405" alt="تصميم مكتب وتلفزيون من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="bedroom" data-full="images/work/bedroom-05.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/bedroom-05-sm.webp" width="640" height="405" alt="تصميم غرف نوم من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="living" data-full="images/work/living-07.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/living-07-sm.webp" width="640" height="469" alt="تصميم ريسبشن ومعيشة من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="bath" data-full="images/work/bath-04.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/bath-04-sm.webp" width="384" height="640" alt="تصميم حمامات من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="kitchen" data-full="images/work/kitchen-04.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/kitchen-04-sm.webp" width="640" height="469" alt="تصميم مطابخ من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="living" data-full="images/work/living-08.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/living-08-sm.webp" width="640" height="469" alt="تصميم ريسبشن ومعيشة من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="bedroom" data-full="images/work/bedroom-06.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/bedroom-06-sm.webp" width="640" height="426" alt="تصميم غرف نوم من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="office" data-full="images/work/office-03.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/office-03-sm.webp" width="640" height="426" alt="تصميم مكتب وتلفزيون من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+            <button type="button" data-cat="living" data-full="images/work/living-09.webp" class="g-item group block w-full mb-gutter-md break-inside-avoid overflow-hidden border border-hairline-muted bg-stone-surface cursor-zoom-in"><img src="images/work/living-09-sm.webp" width="640" height="469" alt="تصميم ريسبشن ومعيشة من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"></button>
+          </div>
+          <button type="button" id="gMore" class="self-center px-gutter-lg py-gutter-sm border border-ink-charcoal font-label text-label-lg hover:bg-ink-charcoal hover:text-on-ink-charcoal transition-colors">شوف تصميمات أكتر</button>
+        </div>
+        <div id="lightbox" class="fixed inset-0 z-[100] bg-black/90 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="عرض التصميم">
+          <img id="lbImg" src="" alt="" class="max-w-full max-h-[88vh] object-contain">
+          <button type="button" id="lbClose" class="absolute top-4 left-4 w-11 h-11 flex items-center justify-center text-white text-3xl leading-none" aria-label="إغلاق">×</button>
+          <button type="button" id="lbPrev" class="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-white text-4xl leading-none" aria-label="السابق">›</button>
+          <button type="button" id="lbNext" class="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-white text-4xl leading-none" aria-label="التالي">‹</button>
+        </div>
+      </section>
+
+      <!-- 6. PRICE CALCULATOR -->
+      <div class="border-t border-hairline-muted">
+<section id="calculator" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
+
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <div>
+      <span class="text-[13px] text-muted">تقدير مبدئي فوري · مجاني</span>
+      <h2 class="font-display font-bold text-[28px] md:text-[40px] leading-tight mt-1">احسب سعر تشطيب شقتك</h2>
+    </div>
+    <p class="text-[15px] text-muted max-w-md">اختار مواصفات وحدتك، والرنج بيتحسب فورًا. السعر النهائي بيتحدد بعد معاينة مجانية في الموقع.</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 border border-hair/60 bg-stone-2/60">
+
+    <!-- INPUTS -->
+    <form id="calc" class="lg:col-span-7 p-6 md:p-10 flex flex-col gap-9" onsubmit="return false">
+
+      <!-- 01 Area -->
+      <fieldset class="flex flex-col gap-4">
+        <legend class="flex items-baseline gap-3 mb-4">
+          <span class="font-display text-[13px] text-cobalt tabular-nums">01</span>
+          <span class="font-display font-bold text-[18px]">المساحة</span>
+        </legend>
+        <div class="flex items-end gap-3">
+          <input id="area" type="number" inputmode="numeric" min="30" max="1000" value="140"
+                 aria-label="المساحة بالمتر المربع"
+                 class="w-40 bg-transparent border-0 border-b-2 border-ink p-0 pb-1 font-display font-bold text-[56px] leading-none tabular-nums focus:ring-0 focus:outline-none focus:border-cobalt">
+          <span class="text-[18px] text-muted pb-3">م²</span>
+        </div>
+        <input id="areaRange" type="range" min="30" max="400" step="5" value="140" aria-label="شريط المساحة" class="w-full">
+        <div class="flex flex-wrap gap-2" id="presets">
+          <button type="button" data-v="80"  class="preset px-3 py-1.5 border border-hair/70 text-[13px] tabular-nums hover:border-ink">80 م²</button>
+          <button type="button" data-v="100" class="preset px-3 py-1.5 border border-hair/70 text-[13px] tabular-nums hover:border-ink">100 م²</button>
+          <button type="button" data-v="150" class="preset px-3 py-1.5 border border-hair/70 text-[13px] tabular-nums hover:border-ink">150 م²</button>
+          <button type="button" data-v="200" class="preset px-3 py-1.5 border border-hair/70 text-[13px] tabular-nums hover:border-ink">200 م²</button>
+          <button type="button" data-v="300" class="preset px-3 py-1.5 border border-hair/70 text-[13px] tabular-nums hover:border-ink">300 م²</button>
+        </div>
+      </fieldset>
+
+      <!-- 02 Unit type -->
+      <fieldset>
+        <legend class="flex items-baseline gap-3 mb-4">
+          <span class="font-display text-[13px] text-cobalt tabular-nums">02</span>
+          <span class="font-display font-bold text-[18px]">نوع الوحدة</span>
+        </legend>
+        <div class="flex flex-wrap gap-2">
+          <label class="chip relative"><input type="radio" name="type" value="apartment" checked><span class="block px-4 py-2.5 border border-hair/70 text-[15px] cursor-pointer hover:border-ink">شقة</span></label>
+          <label class="chip relative"><input type="radio" name="type" value="duplex"><span class="block px-4 py-2.5 border border-hair/70 text-[15px] cursor-pointer hover:border-ink">دوبلكس</span></label>
+          <label class="chip relative"><input type="radio" name="type" value="villa"><span class="block px-4 py-2.5 border border-hair/70 text-[15px] cursor-pointer hover:border-ink">فيلا</span></label>
+          <label class="chip relative"><input type="radio" name="type" value="shop"><span class="block px-4 py-2.5 border border-hair/70 text-[15px] cursor-pointer hover:border-ink">محل</span></label>
+          <label class="chip relative"><input type="radio" name="type" value="clinic"><span class="block px-4 py-2.5 border border-hair/70 text-[15px] cursor-pointer hover:border-ink">عيادة</span></label>
+        </div>
+      </fieldset>
+
+      <!-- 03 Current state -->
+      <fieldset>
+        <legend class="flex items-baseline gap-3 mb-4">
+          <span class="font-display text-[13px] text-cobalt tabular-nums">03</span>
+          <span class="font-display font-bold text-[18px]">حالة الوحدة دلوقتي</span>
+        </legend>
+        <div class="grid grid-cols-3 border border-hair/70">
+          <label class="chip relative"><input type="radio" name="state" value="red_brick" checked><span class="block h-full px-3 py-3 text-center text-[15px] cursor-pointer border-l border-hair/70">طوب أحمر</span></label>
+          <label class="chip relative"><input type="radio" name="state" value="semi"><span class="block h-full px-3 py-3 text-center text-[15px] cursor-pointer border-l border-hair/70">نص تشطيب</span></label>
+          <label class="chip relative"><input type="radio" name="state" value="renovation"><span class="block h-full px-3 py-3 text-center text-[15px] cursor-pointer">تجديد</span></label>
+        </div>
+      </fieldset>
+
+      <!-- 04 Finishing level -->
+      <fieldset>
+        <legend class="flex items-baseline gap-3 mb-4">
+          <span class="font-display text-[13px] text-cobalt tabular-nums">04</span>
+          <span class="font-display font-bold text-[18px]">مستوى التشطيب</span>
+        </legend>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="tiers"></div>
+      </fieldset>
+
+      <!-- 05 Timeline -->
+      <fieldset>
+        <legend class="flex items-baseline gap-3 mb-4">
+          <span class="font-display text-[13px] text-cobalt tabular-nums">05</span>
+          <span class="font-display font-bold text-[18px]">مدة التنفيذ</span>
+        </legend>
+        <div class="grid grid-cols-2 border border-hair/70 max-w-md">
+          <label class="chip relative"><input type="radio" name="speed" value="normal" checked><span class="block px-3 py-3 text-center text-[15px] cursor-pointer border-l border-hair/70">عادي <span class="text-[12px] opacity-70">· 3–4 شهور</span></span></label>
+          <label class="chip relative"><input type="radio" name="speed" value="fast"><span class="block px-3 py-3 text-center text-[15px] cursor-pointer">مستعجل <span class="text-[12px] opacity-70">· +12%</span></span></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <!-- RESULT -->
+    <aside class="lg:col-span-5 bg-cobalt text-stone p-6 md:p-10 flex flex-col gap-8 lg:sticky lg:top-0 self-stretch" aria-live="polite">
+      <div>
+        <span class="text-[13px] text-perla-light">الرنج المتوقع</span>
+        <p id="summary" class="text-[14px] text-stone/70 mt-1"></p>
+      </div>
+
+      <div class="flex flex-col gap-5">
+        <div class="flex items-baseline justify-between gap-4 border-b border-white/20 pb-5">
+          <span class="text-[15px] text-perla-light">من</span>
+          <span class="font-display font-bold text-[34px] md:text-[44px] leading-none tabular-nums"><span id="min">0</span> <span class="text-[16px] font-body font-normal text-perla-light">ج.م</span></span>
+        </div>
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="text-[15px] text-perla-light">إلى</span>
+          <span class="font-display font-bold text-[34px] md:text-[44px] leading-none tabular-nums"><span id="max">0</span> <span class="text-[16px] font-body font-normal text-perla-light">ج.م</span></span>
+        </div>
+        <p class="text-[13px] text-perla-light">حوالي <span id="perM" class="text-stone tabular-nums"></span> ج.م للمتر</p>
+      </div>
+
+      <!-- Breakdown -->
+      <div class="flex flex-col gap-3">
+        <span class="text-[13px] text-perla-light">التوزيع التقريبي للتكلفة</span>
+        <div id="bar" class="flex h-2.5 w-full overflow-hidden gap-[2px]"></div>
+        <ul id="legend" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-[13px]"></ul>
+      </div>
+
+      <div class="mt-auto flex flex-col gap-3">
+        <a id="wa" href="#" target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2 px-6 py-4 bg-perla-light hover:bg-white text-cobalt font-semibold text-[16px] transition-colors">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="#128C7E" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          ابعت التفاصيل على واتساب واحجز معاينة مجانية
+        </a>
+        <p class="text-[12px] text-perla-light leading-relaxed">ده تقدير مبدئي حسب متوسط أسعار الخامات الحالية. السعر النهائي بيتحدد بعد المعاينة.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+      </div>
+
+      <!-- 7. ARTICLES -->
+      <section id="articles" class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section border-t border-hairline-muted">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-text-muted">دليل التشطيب</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">أحدث المقالات</h2>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+            <article class="lg:col-span-7 flex flex-col gap-gutter-md border-b lg:border-b-0 lg:border-l border-hairline-muted pb-gutter-xl lg:pb-0 lg:pl-gutter-xl">
+              <div class="border border-hairline-muted overflow-hidden bg-stone-surface">
+                <img src="images/work/office-03.webp" srcset="images/work/office-03-sm.webp 640w, images/work/office-03.webp 1280w" sizes="(min-width:1024px) 50vw, 100vw" width="1280" height="852" alt="تصميم شقة مودرن بسيطة من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-[280px] md:h-[360px] object-cover block">
+              </div>
+              <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+                <span class="font-label text-label-sm text-text-muted">تكاليف وميزانية · 4 دقائق قراءة</span>
+                <h3 class="font-headline text-headline-md"><a href="blog/takloft-tashteeb-shaqa-120-metr.html" class="hover:text-cobalt-accent transition-colors">تكلفة تشطيب شقة 120 متر في 2027</a></h3>
+                <p class="font-body text-body-md text-text-muted max-w-prose">أرقام حقيقية من مقايسة فعلية: الكهرباء والسباكة والمحارة والجبس بورد والسيراميك والنقاشة والأبواب، مرحلة مرحلة.</p>
+                <a href="blog/takloft-tashteeb-shaqa-120-metr.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-cobalt-accent pt-gutter-xs w-fit">
+                  <span>اقرأ المقال</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                </a>
+              </div>
+            </article>
+            <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-xl">
+              <article class="flex flex-col sm:flex-row gap-gutter-md pb-gutter-xl border-b border-hairline-muted">
+                <div class="sm:w-44 shrink-0 border border-hairline-muted overflow-hidden bg-stone-surface">
+                  <img src="images/work/kitchen-01.webp" srcset="images/work/kitchen-01-sm.webp 640w, images/work/kitchen-01.webp 1280w" sizes="(min-width:640px) 25vw, 100vw" width="1280" height="938" alt="تصميم مطبخ مودرن رمادي من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-36 sm:h-full object-cover block">
+                </div>
+                <div class="flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-text-muted">أسعار</span>
+                    <h3 class="font-headline text-headline-sm"><a href="blog/asaar-tashteeb-alshoqaq.html" class="hover:text-cobalt-accent transition-colors">أسعار تشطيب الشقق 2027</a></h3>
+                    <p class="font-body text-body-sm text-text-muted">سعر المتر من الاقتصادي للألترا سوبر لوكس، وتكلفة شقة 80 و100 و120 و150 متر.</p>
+                  </div>
+                  <a href="blog/asaar-tashteeb-alshoqaq.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-cobalt-accent w-fit">
+                    <span>اقرأ المقال</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+                  </a>
+                </div>
+              </article>
+              <article class="flex flex-col sm:flex-row gap-gutter-md">
+                <div class="sm:w-44 shrink-0 border border-hairline-muted overflow-hidden bg-stone-surface">
+                  <img src="images/work/bedroom-01.webp" srcset="images/work/bedroom-01-sm.webp 640w, images/work/bedroom-01.webp 1280w" sizes="(min-width:640px) 25vw, 100vw" width="1280" height="852" alt="تصميم غرفة نوم مودرن من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-36 sm:h-full object-cover block">
+                </div>
+                <div class="flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-text-muted">تخطيط</span>
+                    <h3 class="font-headline text-headline-sm">مراحل تشطيب الشقة بالترتيب</h3>
+                    <p class="font-body text-body-sm text-text-muted">الترتيب الصحيح من التأسيس لحد التشطيب النهائي.</p>
+                  </div>
+                  <span class="font-label text-label-sm text-text-muted w-fit">قريبًا</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. REVIEWS -->
+      <section id="reviews" class="border-t border-hairline-muted">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-text-muted">آراء عملائنا</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">قالوا إيه عن Perla</h2>
+          </div>
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-4" style="font-family:'IBM Plex Sans Arabic',Roboto,Arial,sans-serif">
+              <span class="text-[44px] leading-none font-normal text-[#202124] tabular-nums">5.0</span>
+              <span class="flex flex-col gap-1"><span class="flex items-center gap-[2px]" role="img" aria-label="5 من 5 نجوم"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-5 h-5" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-5 h-5" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-5 h-5" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-5 h-5" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="text-[14px] text-[#70757A]">2 تقييم</span></span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <figure class="bg-white rounded-2xl border border-[#E0E0E0] p-5 md:p-6 flex flex-col gap-3 shadow-[0_1px_2px_rgba(60,64,67,.15)]" style="font-family:'IBM Plex Sans Arabic',Roboto,Arial,sans-serif">
+              <figcaption class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full flex items-center justify-center text-white text-[18px] font-medium shrink-0" style="background:#7B1FA2" aria-hidden="true">إ</span>
+                <span class="flex flex-col leading-tight"><span class="text-[15px] font-medium text-[#202124]">د. إيمان</span><span class="text-[13px] text-[#70757A]">المعادي</span></span>
+              </figcaption>
+              <span class="flex items-center gap-[2px]" role="img" aria-label="5 من 5 نجوم"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-4 h-4" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-4 h-4" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-4 h-4" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-4 h-4" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+              <blockquote class="text-[15px] leading-relaxed text-[#3C4043]">مبسوطة جدًا بالشغل، وسعيدة بالتعامل معاهم.</blockquote>
+            </figure>
+            <figure class="bg-white rounded-2xl border border-[#E0E0E0] p-5 md:p-6 flex flex-col gap-3 shadow-[0_1px_2px_rgba(60,64,67,.15)]" style="font-family:'IBM Plex Sans Arabic',Roboto,Arial,sans-serif">
+              <figcaption class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full flex items-center justify-center text-white text-[18px] font-medium shrink-0" style="background:#1A73E8" aria-hidden="true">ح</span>
+                <span class="flex flex-col leading-tight"><span class="text-[15px] font-medium text-[#202124]">م. حسن سرور</span><span class="text-[13px] text-[#70757A]">مصر الجديدة</span></span>
+              </figcaption>
+              <span class="flex items-center gap-[2px]" role="img" aria-label="5 من 5 نجوم"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-4 h-4" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-4 h-4" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-4 h-4" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-4 h-4" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+              <blockquote class="text-[15px] leading-relaxed text-[#3C4043]">الثقة فيهم مالهاش حدود. بسافر وأنا مطمّن، وبتابع الموقع بكل تفاصيله.</blockquote>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8b. LEAVE DETAILS -->
+      <section id="lead" class="border-t border-hairline-muted bg-stone-surface">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-text-muted">معاينة مجانية</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">سيب بياناتك ونكلمك</h2>
+            <p class="font-body text-body-md text-text-muted">أو كلمنا على واتساب مباشرة: <a href="https://wa.me/201029046766" target="_blank" rel="noopener" dir="ltr" class="text-cobalt-accent font-semibold tabular-nums">010 2904 6766</a></p>
+          </div>
+          <form id="leadForm" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" novalidate>
+            <label class="flex flex-col gap-gutter-sm"><span class="font-label text-label-lg">الاسم</span>
+              <input name="name" required class="px-gutter-md py-gutter-sm bg-stone-background border border-hairline-muted focus:border-cobalt-accent focus:ring-0"></label>
+            <label class="flex flex-col gap-gutter-sm"><span class="font-label text-label-lg">رقم الموبايل</span>
+              <input name="phone" type="tel" inputmode="tel" dir="ltr" required class="px-gutter-md py-gutter-sm bg-stone-background border border-hairline-muted text-right focus:border-cobalt-accent focus:ring-0"></label>
+            <label class="flex flex-col gap-gutter-sm"><span class="font-label text-label-lg">المنطقة</span>
+              <select name="area" class="px-gutter-md py-gutter-sm bg-stone-background border border-hairline-muted focus:border-cobalt-accent focus:ring-0"><option>التجمع الخامس</option><option>التجمع الأول</option><option>التجمع التالت</option><option>الرحاب</option><option>مدينتي</option><option>6 أكتوبر</option><option>الشيخ زايد</option><option>المعادي</option><option>مصر الجديدة</option><option>منطقة تانية</option></select></label>
+            <label class="flex flex-col gap-gutter-sm"><span class="font-label text-label-lg">نوع الوحدة</span>
+              <select name="unit" class="px-gutter-md py-gutter-sm bg-stone-background border border-hairline-muted focus:border-cobalt-accent focus:ring-0"><option>شقة</option><option>دوبلكس</option><option>فيلا</option><option>عيادة</option><option>محل</option></select></label>
+            <p id="leadErr" class="sm:col-span-2 font-body text-body-sm text-red-700 hidden">اكتب اسمك ورقم موبايل صحيح.</p>
+            <button type="submit" class="sm:col-span-2 px-gutter-lg py-gutter-md bg-cobalt-accent text-on-cobalt-accent hover:bg-cobalt-hover font-label text-label-lg transition-colors">ابعت بياناتي</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. FOOTER -->
+    <footer id="contact" class="bg-cobalt-accent text-white">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-white/20">
+          <div class="md:col-span-5 flex flex-col items-start gap-gutter-sm">
+            <img src="brand/perla-logo-white.png" alt="Perla — سيب التفاصيل علينا" class="h-24 md:h-28 w-auto block">
+            <p dir="ltr" class="font-label text-label-lg pt-gutter-sm">Perla Interior Finishing</p>
+          </div>
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm text-perla-light">تواصل معنا</span>
+            <div class="flex flex-col gap-gutter-sm font-body text-body-md">
+              <a href="tel:+201029046766" dir="ltr" class="tabular-nums text-right">010 2904 6766</a>
+              <span class="text-body-sm text-perla-light">واتساب أو مكالمة · المعاينة مجانية</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="https://wa.me/201029046766?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-perla-light text-cobalt-accent hover:bg-white font-label text-label-lg transition-colors gap-2"><svg viewBox="0 0 24 24" class="w-[18px] h-[18px] shrink-0" fill="#128C7E" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>تواصل على واتساب</span></a>
+            </div>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm text-perla-light">نطاق التنفيذ</span>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
+              <li>التجمع الأول والتالت والخامس</li>
+              <li>الرحاب ومدينتي</li>
+              <li>6 أكتوبر</li>
+              <li>الشيخ زايد</li>
+              <li>المعادي</li>
+              <li>مصر الجديدة</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md font-body text-body-sm text-perla-light">
+          <span dir="ltr">© 2026 Perla Interior Finishing</span>
+          <span>سيب التفاصيل علينا</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MOBILE BOTTOM BAR -->
+  <div class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-stone-background/95 backdrop-blur border-t border-hairline-muted px-3 pt-2.5" style="padding-bottom:calc(10px + env(safe-area-inset-bottom))">
+    <div class="grid grid-cols-2 gap-2">
+      <a href="#calculator" class="h-12 inline-flex items-center justify-center gap-2 bg-cobalt-accent text-white font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calculate</span>احسب السعر</a>
+      <a href="https://wa.me/201029046766?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8" target="_blank" rel="noopener" class="h-12 inline-flex items-center justify-center gap-2 border border-ink-charcoal font-label text-label-lg">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>واتساب</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      function set(open) { menu.classList.toggle('hidden', !open); btn.setAttribute('aria-expanded', open); icon.textContent = open ? 'close' : 'menu'; }
+      btn.addEventListener('click', () => set(menu.classList.contains('hidden')));
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+    })();
+    (function () {
+      const LIMIT = 9;
+      const items = [...document.querySelectorAll('.g-item')];
+      const chips = [...document.querySelectorAll('.g-chip')];
+      const more = document.getElementById('gMore');
+      let filter = 'all', expanded = false;
+      function render() {
+        const match = items.filter(i => filter === 'all' || i.dataset.cat === filter);
+        items.forEach(i => i.hidden = true);
+        match.forEach((i, k) => i.hidden = !expanded && k >= LIMIT);
+        more.hidden = expanded || match.length <= LIMIT;
+      }
+      chips.forEach(c => c.addEventListener('click', () => {
+        filter = c.dataset.filter; expanded = false;
+        chips.forEach(x => x.classList.toggle('is-on', x === c)); render();
+      }));
+      more.addEventListener('click', () => { expanded = true; render(); });
+      render();
+
+      const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+      let cur = 0;
+      const visible = () => items.filter(i => !i.hidden);
+      function show(btn) {
+        const list = visible(); cur = list.indexOf(btn);
+        lbImg.src = btn.dataset.full; lbImg.alt = btn.querySelector('img').alt;
+        lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden';
+      }
+      function step(d) { const list = visible(); show(list[(cur + d + list.length) % list.length]); }
+      function close() { lb.classList.add('hidden'); lb.classList.remove('flex'); document.body.style.overflow = ''; lbImg.src = ''; }
+      items.forEach(i => i.addEventListener('click', () => show(i)));
+      document.getElementById('lbClose').addEventListener('click', close);
+      document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); step(1); });
+      document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); step(-1); });
+      lb.addEventListener('click', e => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', e => {
+        if (lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') step(1);
+        if (e.key === 'ArrowRight') step(-1);
+      });
+    })();
+  </script>
+<script>
+(function () {
+  // ---- Placeholder pricing: replace with the real table from the owner ----
+  const WHATSAPP_NUMBER = '201029046766';
+  const TIERS = [
+    { id: 'economic',  name: 'اقتصادي',   rate: 4200, note: 'خامات محلية عملية' },
+    { id: 'standard',  name: 'متوسط',     rate: 5500, note: 'توازن بين السعر والجودة' },
+    { id: 'super_lux', name: 'سوبر لوكس', rate: 7000, note: 'خامات مستوردة مختارة' },
+    { id: 'ultra_lux', name: 'ألترا لوكس', rate: 9800, note: 'تصميم وتفاصيل خاصة' },
+  ];
+  const STATE = { red_brick: 1.0, semi: 0.72, renovation: 1.15 };
+  const TYPE  = { apartment: 1.0, duplex: 1.08, villa: 1.15, shop: 0.95, clinic: 1.12 };
+  const SPEED = { normal: 1.0, fast: 1.12 };
+  const SPREAD = 0.13;
+  const BREAKDOWN = [
+    { name: 'كهرباء وسباكة',    pct: 22, color: '#A9C8F6' },
+    { name: 'محارة ودهانات',    pct: 25, color: '#5F8FD6' },
+    { name: 'أرضيات وحوائط',    pct: 28, color: '#F5F4F0' },
+    { name: 'أسقف وجبس',        pct: 10, color: '#8F8B83' },
+    { name: 'أبواب ومطبخ',      pct: 15, color: '#D6E3F7' },
+  ];
+  const LABELS = {
+    type: { apartment: 'شقة', duplex: 'دوبلكس', villa: 'فيلا', shop: 'محل', clinic: 'عيادة' },
+    state: { red_brick: 'طوب أحمر', semi: 'نص تشطيب', renovation: 'تجديد' },
+    speed: { normal: 'عادي', fast: 'مستعجل' },
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const form = $('calc');
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+
+  // Tier cards
+  $('tiers').innerHTML = TIERS.map((t, i) => `
+    <label class="tier relative cursor-pointer">
+      <input type="radio" name="tier" value="${t.id}" class="absolute opacity-0" ${i === 2 ? 'checked' : ''}>
+      <div class="h-full border border-hair/70 p-4 flex flex-col gap-3 hover:border-ink transition-colors">
+        <span class="tier-dot w-3 h-3 border border-hair rounded-full"></span>
+        <span class="font-display font-bold text-[16px]">${t.name}</span>
+        <span class="text-[12px] text-muted leading-snug">${t.note}</span>
+        <span class="text-[13px] tabular-nums mt-auto">من ${fmt(t.rate * 0.87)} ج.م/م²</span>
+      </div>
+    </label>`).join('');
+
+  // Breakdown legend
+  $('bar').innerHTML = BREAKDOWN.map(b => `<div class="seg h-full" style="flex-basis:${b.pct}%;background:${b.color}"></div>`).join('');
+
+  // Animated numbers
+  const shown = { min: 0, max: 0 };
+  function animate(key, to) {
+    const from = shown[key], el = $(key), start = performance.now(), dur = 380;
+    shown[key] = to;
+    if (from === 0) { el.textContent = fmt(to); return; }
+    function step(now) {
+      const p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const round = (n) => Math.round(n / 10000) * 10000;
+
+  function calc() {
+    const data = new FormData(form);
+    let area = Number($('area').value);
+    if (!Number.isFinite(area) || area < 30) area = 30;
+    if (area > 1000) area = 1000;
+    const tier = TIERS.find(t => t.id === data.get('tier'));
+    const type = data.get('type'), state = data.get('state'), speed = data.get('speed');
+
+    const mid = area * tier.rate * STATE[state] * TYPE[type] * SPEED[speed];
+    const min = round(mid * (1 - SPREAD)), max = round(mid * (1 + SPREAD));
+
+    animate('min', min);
+    animate('max', max);
+    $('perM').textContent = `${fmt(min / area)} – ${fmt(max / area)}`;
+    $('summary').textContent = `${LABELS.type[type]} · ${fmt(area)} م² · ${LABELS.state[state]} · ${tier.name} · ${LABELS.speed[speed]}`;
+
+    $('legend').innerHTML = BREAKDOWN.map(b => `
+      <li class="flex items-center justify-between gap-3">
+        <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 inline-block" style="background:${b.color}"></span>${b.name}</span>
+        <span class="tabular-nums text-perla-light">${fmt(mid * b.pct / 100 / 1000)} ألف</span>
+      </li>`).join('');
+
+    const msg = `السلام عليكم، حسبت سعر التشطيب على موقع Perla:\n`
+      + `• النوع: ${LABELS.type[type]}\n• المساحة: ${fmt(area)} م²\n• الحالة: ${LABELS.state[state]}\n`
+      + `• المستوى: ${tier.name}\n• المدة: ${LABELS.speed[speed]}\n`
+      + `• الرنج: من ${fmt(min)} إلى ${fmt(max)} ج.م\n\nعايز أحجز معاينة مجانية.`;
+    $('wa').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  }
+
+  // Sync number input, slider and presets
+  function setArea(v, from) {
+    if (from !== 'num') $('area').value = v;
+    if (from !== 'range') $('areaRange').value = Math.min(400, Math.max(30, v));
+    calc();
+  }
+  $('area').addEventListener('input', e => setArea(Number(e.target.value), 'num'));
+  $('areaRange').addEventListener('input', e => setArea(Number(e.target.value), 'range'));
+  document.querySelectorAll('.preset').forEach(b => b.addEventListener('click', () => setArea(Number(b.dataset.v))));
+  form.addEventListener('change', calc);
+
+  calc();
+})();
+</script>
+<script>
+(function () {
+  const f = document.getElementById('leadForm'), err = document.getElementById('leadErr');
+  f.addEventListener('input', () => err.classList.add('hidden'));
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(f), name = (d.get('name') || '').trim(), phone = (d.get('phone') || '').replace(/\D/g, '');
+    if (!name || phone.length < 10) { err.classList.remove('hidden'); return; }
+    const msg = `السلام عليكم، عايز أحجز معاينة مجانية.\n• الاسم: ${name}\n• الموبايل: ${phone}\n• المنطقة: ${d.get('area')}\n• نوع الوحدة: ${d.get('unit')}`;
+    window.open('https://wa.me/201029046766?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+})();
+</script>
+</body></html>

@@ -72,6 +72,18 @@ globalThis.tailwind.config = {
     .chip input:checked + span { background: #15171C; color: #F5F4F0; border-color: #15171C; }
     .chip input:focus-visible + span { outline: 2px solid #0B3A82; outline-offset: 2px; }
     .tier input:checked + div { border-color: #0B3A82; box-shadow: inset 0 0 0 1px #0B3A82; background: #fff; }
+    @media (max-width: 1023px) {
+      .m-swipe { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; scrollbar-width: none; padding-bottom: 4px; }
+      .m-swipe::-webkit-scrollbar { display: none; }
+      .m-swipe > * { flex: 0 0 82%; scroll-snap-align: start; }
+      .m-swipe-cards { border: 0 !important; }
+      .m-swipe-cards > * { border: 1px solid #C9C5BD !important; background: #fff; padding: 20px !important; }
+    }
+    @media (max-width: 1023px) {
+      #calc .c-step:not(.on) { display: none !important; }
+      #calc .c-step.on { animation: stepIn .25s ease; }
+      @keyframes stepIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+    }
     .g-chip { padding: 6px 14px; border: 1px solid #C9C5BD; font-size: 13px; font-weight: 600; transition: background .2s, color .2s, border-color .2s; }
     .g-chip:hover { border-color: #0B3A82; }
     .g-chip.is-on { background: #0B3A82; border-color: #0B3A82; color: #fff; }
@@ -85,7 +97,7 @@ globalThis.tailwind.config = {
   </style>
 </head>
 <body class="bg-stone-background text-on-stone-background font-body antialiased selection:bg-cobalt-accent selection:text-on-cobalt-accent">
-  <div class="min-h-screen flex flex-col">
+  <div class="min-h-screen flex flex-col pb-[76px] lg:pb-0">
 
     <!-- 1. HEADER -->
     <header class="border-b border-hairline-muted bg-stone-background sticky top-0 z-30">
@@ -100,19 +112,31 @@ globalThis.tailwind.config = {
           <a href="#articles" class="font-label text-label-lg hover:text-cobalt-accent transition-colors">مقالات</a>
           <a href="#contact" class="font-label text-label-lg hover:text-cobalt-accent transition-colors">تواصل</a>
         </nav>
-        <a href="https://wa.me/201029046766?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-cobalt-accent text-on-cobalt-accent hover:bg-cobalt-hover transition-colors gap-2">
+        <a href="https://wa.me/201029046766?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8" target="_blank" rel="noopener" class="hidden lg:inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-cobalt-accent text-on-cobalt-accent hover:bg-cobalt-hover transition-colors gap-2">
           <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] shrink-0" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           <span class="font-label text-label-lg">واتساب</span>
         </a>
+        <button type="button" id="menuBtn" class="lg:hidden w-12 h-12 flex items-center justify-center border border-hairline-muted" aria-label="القائمة" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">menu</span>
+        </button>
       </div>
+      <nav id="mobileMenu" aria-label="قائمة الموبايل" class="lg:hidden hidden border-t border-hairline-muted bg-stone-background">
+        <div class="px-gutter-lg py-gutter-sm flex flex-col">
+          <a href="#services" class="py-4 border-b border-hairline-muted font-headline text-[18px] flex justify-between items-center">خدماتنا<span class="material-symbols-outlined text-text-muted" aria-hidden="true">arrow_back</span></a>
+          <a href="#projects" class="py-4 border-b border-hairline-muted font-headline text-[18px] flex justify-between items-center">أعمالنا<span class="material-symbols-outlined text-text-muted" aria-hidden="true">arrow_back</span></a>
+          <a href="#calculator" class="py-4 border-b border-hairline-muted font-headline text-[18px] flex justify-between items-center">احسب السعر<span class="material-symbols-outlined text-text-muted" aria-hidden="true">arrow_back</span></a>
+          <a href="#articles" class="py-4 border-b border-hairline-muted font-headline text-[18px] flex justify-between items-center">مقالات<span class="material-symbols-outlined text-text-muted" aria-hidden="true">arrow_back</span></a>
+          <a href="#contact" class="py-4 font-headline text-[18px] flex justify-between items-center">تواصل<span class="material-symbols-outlined text-text-muted" aria-hidden="true">arrow_back</span></a>
+        </div>
+      </nav>
     </header>
 
     <main class="flex-1">
 
       <!-- 2. HERO -->
-      <section class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
-          <div class="lg:col-span-5 flex flex-col items-start gap-gutter-lg order-2 lg:order-1">
+      <section class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin pt-gutter-lg pb-gutter-xl lg:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-12 items-center">
+          <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md lg:gap-gutter-lg order-1">
             <div class="flex flex-col items-start gap-gutter-sm">
               <span dir="ltr" class="font-label text-label-lg tracking-[0.2em] uppercase text-cobalt-accent">Perla Interior Finishing</span>
               <h1 class="font-display text-display-brand-mobile md:text-display-brand leading-tight text-balance">سيب التفاصيل علينا</h1>
@@ -129,9 +153,9 @@ globalThis.tailwind.config = {
               </a>
             </div>
           </div>
-          <div class="lg:col-span-7 order-1 lg:order-2">
+          <div class="lg:col-span-7 order-2">
             <div class="border border-hairline-muted overflow-hidden bg-stone-surface">
-              <img src="images/work/living-01.webp" srcset="images/work/living-01-sm.webp 640w, images/work/living-01.webp 1280w" sizes="(min-width:1024px) 58vw, 100vw" width="1280" height="938" alt="تصميم ريسبشن مودرن من تصميمات Perla" fetchpriority="high" class="w-full h-[340px] md:h-[460px] lg:h-[540px] object-cover block">
+              <img src="images/work/living-01.webp" srcset="images/work/living-01-sm.webp 640w, images/work/living-01.webp 1280w" sizes="(min-width:1024px) 58vw, 100vw" width="1280" height="938" alt="تصميم ريسبشن مودرن من تصميمات Perla" fetchpriority="high" class="w-full h-[240px] sm:h-[340px] md:h-[460px] lg:h-[540px] object-cover block">
             </div>
           </div>
         </div>
@@ -140,18 +164,24 @@ globalThis.tailwind.config = {
       <!-- 3. NUMBERS -->
       <section class="border-y border-hairline-muted">
         <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin">
-          <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-hairline-muted">
-            <div class="py-gutter-xl md:pl-gutter-xl flex flex-col gap-gutter-xs">
-              <span class="font-stat text-stat-num-mobile md:text-stat-num tabular-nums">+50 وحدة متشطبة</span>
-              <span class="font-body text-body-sm text-text-muted">شقق وفيلات ودوبلكس وعيادات ومحلات</span>
+          <div class="grid grid-cols-3 divide-x divide-x-reverse divide-hairline-muted">
+            <div class="py-gutter-md md:py-gutter-xl px-2 md:pl-gutter-xl flex flex-col items-center md:items-start text-center md:text-right gap-1 md:gap-gutter-xs">
+              <span class="md:hidden font-stat text-[26px] leading-none tabular-nums">+50</span>
+              <span class="md:hidden font-body text-[13px] text-text-muted">وحدة متشطبة</span>
+              <span class="hidden md:block font-stat text-stat-num tabular-nums">+50 وحدة متشطبة</span>
+              <span class="hidden md:block font-body text-body-sm text-text-muted">شقق وفيلات ودوبلكس وعيادات ومحلات</span>
             </div>
-            <div class="py-gutter-xl md:px-gutter-xl flex flex-col gap-gutter-xs">
-              <span class="font-stat text-stat-num-mobile md:text-stat-num tabular-nums">7 سنين خبرة</span>
-              <span class="font-body text-body-sm text-text-muted">في التصميم والتشطيب والفرش</span>
+            <div class="py-gutter-md md:py-gutter-xl px-2 md:px-gutter-xl flex flex-col items-center md:items-start text-center md:text-right gap-1 md:gap-gutter-xs">
+              <span class="md:hidden font-stat text-[26px] leading-none tabular-nums">7</span>
+              <span class="md:hidden font-body text-[13px] text-text-muted">سنين خبرة</span>
+              <span class="hidden md:block font-stat text-stat-num tabular-nums">7 سنين خبرة</span>
+              <span class="hidden md:block font-body text-body-sm text-text-muted">في التصميم والتشطيب والفرش</span>
             </div>
-            <div class="py-gutter-xl md:pr-gutter-xl flex flex-col gap-gutter-xs">
-              <span class="font-stat text-stat-num-mobile md:text-stat-num tabular-nums">ضمان سنة</span>
-              <span class="font-body text-body-sm text-text-muted">على أي عيب من شغلنا، وصيانة وقت ما تحتاج</span>
+            <div class="py-gutter-md md:py-gutter-xl px-2 md:pr-gutter-xl flex flex-col items-center md:items-start text-center md:text-right gap-1 md:gap-gutter-xs">
+              <span class="md:hidden font-stat text-[26px] leading-none tabular-nums">سنة</span>
+              <span class="md:hidden font-body text-[13px] text-text-muted">ضمان</span>
+              <span class="hidden md:block font-stat text-stat-num tabular-nums">ضمان سنة</span>
+              <span class="hidden md:block font-body text-body-sm text-text-muted">على أي عيب من شغلنا، وصيانة وقت ما تحتاج</span>
             </div>
           </div>
         </div>
@@ -160,12 +190,18 @@ globalThis.tailwind.config = {
       <!-- 4. SERVICES -->
       <section id="services" class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-start">
-          <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg lg:gap-gutter-xl">
             <div class="flex flex-col gap-gutter-sm">
               <span class="font-label text-label-sm text-text-muted">نطاق العمل</span>
               <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">خدماتنا الهندسية</h2>
             </div>
-            <div class="border-t border-hairline-muted">
+            <div class="lg:hidden grid grid-cols-2 gap-3">
+              <a href="#calculator" class="bg-stone-surface p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[28px] text-cobalt-accent" aria-hidden="true">apartment</span><span class="font-headline text-[16px] leading-snug">تشطيب شقق ودوبلكس</span><span class="text-[12.5px] leading-relaxed text-text-muted">من الطوب الأحمر للتسليم على المفتاح</span></a>
+              <a href="#calculator" class="bg-stone-surface p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[28px] text-cobalt-accent" aria-hidden="true">villa</span><span class="font-headline text-[16px] leading-snug">تشطيب فيلات</span><span class="text-[12.5px] leading-relaxed text-text-muted">تنفيذ متكامل بإشراف والتزام بالمواعيد</span></a>
+              <a href="#calculator" class="bg-stone-surface p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[28px] text-cobalt-accent" aria-hidden="true">storefront</span><span class="font-headline text-[16px] leading-snug">عيادات ومحلات</span><span class="text-[12.5px] leading-relaxed text-text-muted">خامات مناسبة لكل نشاط</span></a>
+              <a href="#projects" class="bg-stone-surface p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[28px] text-cobalt-accent" aria-hidden="true">chair</span><span class="font-headline text-[16px] leading-snug">تصميم وفرش</span><span class="text-[12.5px] leading-relaxed text-text-muted">تصميم 2D و3D وفرش لحد السكن</span></a>
+            </div>
+            <div class="hidden lg:block border-t border-hairline-muted">
               <a href="#calculator" class="group py-gutter-lg border-b border-hairline-muted flex items-center justify-between gap-gutter-md hover:bg-stone-surface px-gutter-sm transition-colors">
                 <div class="flex items-baseline gap-gutter-lg">
                   <span class="font-stat text-title-lg text-text-muted tabular-nums">01</span>
@@ -208,7 +244,7 @@ globalThis.tailwind.config = {
               </a>
             </div>
           </div>
-          <div class="lg:col-span-5">
+          <div class="hidden lg:block lg:col-span-5">
             <div class="border border-hairline-muted overflow-hidden bg-stone-surface">
               <img src="images/work/bath-01.webp" srcset="images/work/bath-01-sm.webp 640w, images/work/bath-01.webp 1280w" sizes="(min-width:1024px) 40vw, 100vw" width="1280" height="852" alt="تصميم حمام مودرن بإضاءة مخفية من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-[420px] lg:h-[560px] object-cover block">
             </div>
@@ -218,7 +254,7 @@ globalThis.tailwind.config = {
 
       <!-- 4b. HOW WE WORK -->
       <section id="how" class="border-t border-hairline-muted py-gutter-xl lg:py-section">
-        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-lg lg:gap-gutter-xl">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-text-muted">إزاي بنشتغل</span>
@@ -226,7 +262,7 @@ globalThis.tailwind.config = {
             </div>
             <p class="font-body text-body-md text-text-muted max-w-md">كل مرحلة ليها مقايسة وسعر واضح، وتقدر تتعاقد على مرحلة واحدة أو على الشقة كلها.</p>
           </div>
-          <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-hairline-muted border-y border-hairline-muted lg:py-gutter-xl">
+          <div class="m-swipe m-swipe-cards grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-hairline-muted border-y border-hairline-muted lg:py-gutter-xl">
             <div class="py-gutter-lg lg:py-0 lg:px-gutter-xl flex flex-col gap-gutter-sm">
               <span class="font-stat text-headline-md text-cobalt-accent tabular-nums">01</span>
               <h3 class="font-headline text-headline-sm">التأسيس</h3>
@@ -243,7 +279,7 @@ globalThis.tailwind.config = {
               <p class="font-body text-body-md text-text-muted">نقاشة وأبواب وشبابيك، وتركيب وتشطيب الكهرباء والسباكة.</p>
             </div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="m-swipe grid grid-cols-1 lg:grid-cols-3 gap-gutter-md">
             <div class="bg-stone-surface p-gutter-lg flex items-start gap-gutter-md"><span class="material-symbols-outlined text-title-lg text-cobalt-accent" aria-hidden="true">location_on</span><div><p class="font-title text-title-md">معاينة مجانية</p><p class="font-body text-body-sm text-text-muted">بنعاين الوحدة ونعملك مقايسة قبل أي اتفاق.</p></div></div>
             <div class="bg-stone-surface p-gutter-lg flex items-start gap-gutter-md"><span class="material-symbols-outlined text-title-lg text-cobalt-accent" aria-hidden="true">design_services</span><div><p class="font-title text-title-md">التصميم بيتخصم</p><p class="font-body text-body-sm text-text-muted">تصميم 2D أو 3D بسعر منفصل، وبيتخصم من قيمة التعاقد لو كملنا التنفيذ.</p></div></div>
             <div class="bg-stone-surface p-gutter-lg flex items-start gap-gutter-md"><span class="material-symbols-outlined text-title-lg text-cobalt-accent" aria-hidden="true">verified</span><div><p class="font-title text-title-md">ضمان سنة وصيانة</p><p class="font-body text-body-sm text-text-muted">ضمان على أي عيب من شغلنا، وصيانة في أي وقت تطلبها.</p></div></div>
@@ -314,10 +350,16 @@ globalThis.tailwind.config = {
   <div class="grid grid-cols-1 lg:grid-cols-12 border border-hair/60 bg-stone-2/60">
 
     <!-- INPUTS -->
-    <form id="calc" class="lg:col-span-7 p-6 md:p-10 flex flex-col gap-9" onsubmit="return false">
+    <form id="calc" class="lg:col-span-7 p-6 md:p-10 flex flex-col gap-6 lg:gap-9" onsubmit="return false">
+
+      <!-- mobile wizard progress -->
+      <div class="lg:hidden flex flex-col gap-2">
+        <div class="flex items-center justify-between text-[13px] text-muted"><span>الخطوة <b id="wizNum" class="text-ink tabular-nums">1</b> من 5</span><span id="wizName" class="text-ink font-semibold">المساحة</span></div>
+        <div class="h-1.5 bg-hair/30"><div id="wizBar" class="h-full bg-cobalt transition-all duration-300" style="width:20%"></div></div>
+      </div>
 
       <!-- 01 Area -->
-      <fieldset class="flex flex-col gap-4">
+      <fieldset data-step="1" class="c-step on flex flex-col gap-4">
         <legend class="flex items-baseline gap-3 mb-4">
           <span class="font-display text-[13px] text-cobalt tabular-nums">01</span>
           <span class="font-display font-bold text-[18px]">المساحة</span>
@@ -339,7 +381,7 @@ globalThis.tailwind.config = {
       </fieldset>
 
       <!-- 02 Unit type -->
-      <fieldset>
+      <fieldset data-step="2" class="c-step">
         <legend class="flex items-baseline gap-3 mb-4">
           <span class="font-display text-[13px] text-cobalt tabular-nums">02</span>
           <span class="font-display font-bold text-[18px]">نوع الوحدة</span>
@@ -354,7 +396,7 @@ globalThis.tailwind.config = {
       </fieldset>
 
       <!-- 03 Current state -->
-      <fieldset>
+      <fieldset data-step="3" class="c-step">
         <legend class="flex items-baseline gap-3 mb-4">
           <span class="font-display text-[13px] text-cobalt tabular-nums">03</span>
           <span class="font-display font-bold text-[18px]">حالة الوحدة دلوقتي</span>
@@ -367,7 +409,7 @@ globalThis.tailwind.config = {
       </fieldset>
 
       <!-- 04 Finishing level -->
-      <fieldset>
+      <fieldset data-step="4" class="c-step">
         <legend class="flex items-baseline gap-3 mb-4">
           <span class="font-display text-[13px] text-cobalt tabular-nums">04</span>
           <span class="font-display font-bold text-[18px]">مستوى التشطيب</span>
@@ -376,7 +418,7 @@ globalThis.tailwind.config = {
       </fieldset>
 
       <!-- 05 Timeline -->
-      <fieldset>
+      <fieldset data-step="5" class="c-step">
         <legend class="flex items-baseline gap-3 mb-4">
           <span class="font-display text-[13px] text-cobalt tabular-nums">05</span>
           <span class="font-display font-bold text-[18px]">مدة التنفيذ</span>
@@ -386,10 +428,22 @@ globalThis.tailwind.config = {
           <label class="chip relative"><input type="radio" name="speed" value="fast"><span class="block px-3 py-3 text-center text-[15px] cursor-pointer">مستعجل <span class="text-[12px] opacity-70">· +12%</span></span></label>
         </div>
       </fieldset>
+
+      <!-- mobile wizard nav + live range -->
+      <div class="lg:hidden flex flex-col gap-3">
+        <div class="flex gap-2">
+          <button type="button" id="wizPrev" class="h-12 px-5 border border-ink text-[15px] font-semibold invisible">السابق</button>
+          <button type="button" id="wizNext" class="flex-1 h-12 bg-cobalt text-white text-[15px] font-semibold">التالي</button>
+        </div>
+        <div class="flex items-center justify-between gap-3 bg-white border border-hair/60 px-4 py-3">
+          <span class="text-[13px] text-muted whitespace-nowrap">الرنج دلوقتي</span>
+          <span id="miniRange" class="font-display font-bold text-[14px] whitespace-nowrap tabular-nums text-cobalt"></span>
+        </div>
+      </div>
     </form>
 
     <!-- RESULT -->
-    <aside class="lg:col-span-5 bg-cobalt text-stone p-6 md:p-10 flex flex-col gap-8 lg:sticky lg:top-0 self-stretch" aria-live="polite">
+    <aside id="calcResult" class="lg:col-span-5 bg-cobalt text-stone p-6 md:p-10 flex flex-col gap-8 lg:sticky lg:top-0 self-stretch" aria-live="polite">
       <div>
         <span class="text-[13px] text-perla-light">الرنج المتوقع</span>
         <p id="summary" class="text-[14px] text-stone/70 mt-1"></p>
@@ -432,16 +486,19 @@ globalThis.tailwind.config = {
         <div class="flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-sm text-text-muted">دليل التشطيب</span>
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">أحدث المقالات</h2>
+            <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">أحدث المقالات</h2>
+              <a href="blog/index.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-cobalt-accent border-b border-cobalt-accent pb-1">كل المقالات (6)<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span></a>
+            </div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
-            <article class="lg:col-span-7 flex flex-col gap-gutter-md border-b lg:border-b-0 lg:border-l border-hairline-muted pb-gutter-xl lg:pb-0 lg:pl-gutter-xl">
+            <article class="lg:col-span-7 flex flex-col gap-gutter-md border-b lg:border-b-0 lg:border-l border-hairline-muted pb-gutter-lg lg:pb-0 lg:pl-gutter-xl">
               <div class="border border-hairline-muted overflow-hidden bg-stone-surface">
-                <img src="images/work/office-03.webp" srcset="images/work/office-03-sm.webp 640w, images/work/office-03.webp 1280w" sizes="(min-width:1024px) 50vw, 100vw" width="1280" height="852" alt="تصميم شقة مودرن بسيطة من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-[280px] md:h-[360px] object-cover block">
+                <img src="images/work/office-03.webp" srcset="images/work/office-03-sm.webp 640w, images/work/office-03.webp 1280w" sizes="(min-width:1024px) 50vw, 100vw" width="1280" height="852" alt="تصميم شقة مودرن بسيطة من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-[200px] sm:h-[280px] md:h-[360px] object-cover block">
               </div>
               <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
                 <span class="font-label text-label-sm text-text-muted">تكاليف وميزانية · 4 دقائق قراءة</span>
-                <h3 class="font-headline text-headline-md"><a href="blog/takloft-tashteeb-shaqa-120-metr.html" class="hover:text-cobalt-accent transition-colors">تكلفة تشطيب شقة 120 متر في 2027</a></h3>
+                <h3 class="font-headline text-headline-md"><a href="blog/takloft-tashteeb-shaqa-120-metr.html" class="hover:text-cobalt-accent transition-colors">تكلفة تشطيب شقة 120 متر في 2026 و2027</a></h3>
                 <p class="font-body text-body-md text-text-muted max-w-prose">أرقام حقيقية من مقايسة فعلية: الكهرباء والسباكة والمحارة والجبس بورد والسيراميك والنقاشة والأبواب، مرحلة مرحلة.</p>
                 <a href="blog/takloft-tashteeb-shaqa-120-metr.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-cobalt-accent pt-gutter-xs w-fit">
                   <span>اقرأ المقال</span>
@@ -449,15 +506,15 @@ globalThis.tailwind.config = {
                 </a>
               </div>
             </article>
-            <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-xl">
-              <article class="flex flex-col sm:flex-row gap-gutter-md pb-gutter-xl border-b border-hairline-muted">
-                <div class="sm:w-44 shrink-0 border border-hairline-muted overflow-hidden bg-stone-surface">
-                  <img src="images/work/kitchen-01.webp" srcset="images/work/kitchen-01-sm.webp 640w, images/work/kitchen-01.webp 1280w" sizes="(min-width:640px) 25vw, 100vw" width="1280" height="938" alt="تصميم مطبخ مودرن رمادي من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-36 sm:h-full object-cover block">
+            <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-lg lg:gap-gutter-xl">
+              <article class="flex flex-row gap-gutter-md pb-gutter-lg lg:pb-gutter-xl border-b border-hairline-muted">
+                <div class="w-28 sm:w-44 shrink-0 border border-hairline-muted overflow-hidden bg-stone-surface">
+                  <img src="images/work/kitchen-01.webp" srcset="images/work/kitchen-01-sm.webp 640w, images/work/kitchen-01.webp 1280w" sizes="(min-width:640px) 25vw, 100vw" width="1280" height="938" alt="تصميم مطبخ مودرن رمادي من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-full min-h-[96px] object-cover block">
                 </div>
                 <div class="flex flex-col justify-between gap-gutter-sm">
                   <div class="flex flex-col gap-gutter-xs">
                     <span class="font-label text-label-sm text-text-muted">أسعار</span>
-                    <h3 class="font-headline text-headline-sm"><a href="blog/asaar-tashteeb-alshoqaq.html" class="hover:text-cobalt-accent transition-colors">أسعار تشطيب الشقق 2027</a></h3>
+                    <h3 class="font-headline text-headline-sm"><a href="blog/asaar-tashteeb-alshoqaq.html" class="hover:text-cobalt-accent transition-colors">أسعار تشطيب الشقق 2026 و2027</a></h3>
                     <p class="font-body text-body-sm text-text-muted">سعر المتر من الاقتصادي للألترا سوبر لوكس، وتكلفة شقة 80 و100 و120 و150 متر.</p>
                   </div>
                   <a href="blog/asaar-tashteeb-alshoqaq.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-cobalt-accent w-fit">
@@ -466,17 +523,20 @@ globalThis.tailwind.config = {
                   </a>
                 </div>
               </article>
-              <article class="flex flex-col sm:flex-row gap-gutter-md">
-                <div class="sm:w-44 shrink-0 border border-hairline-muted overflow-hidden bg-stone-surface">
-                  <img src="images/work/bedroom-01.webp" srcset="images/work/bedroom-01-sm.webp 640w, images/work/bedroom-01.webp 1280w" sizes="(min-width:640px) 25vw, 100vw" width="1280" height="852" alt="تصميم غرفة نوم مودرن من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-36 sm:h-full object-cover block">
+              <article class="flex flex-row gap-gutter-md">
+                <div class="w-28 sm:w-44 shrink-0 border border-hairline-muted overflow-hidden bg-stone-surface">
+                  <img src="images/work/bedroom-01.webp" srcset="images/work/bedroom-01-sm.webp 640w, images/work/bedroom-01.webp 1280w" sizes="(min-width:640px) 25vw, 100vw" width="1280" height="852" alt="تصميم غرفة نوم مودرن من تصميمات Perla" loading="lazy" decoding="async" class="w-full h-full min-h-[96px] object-cover block">
                 </div>
                 <div class="flex flex-col justify-between gap-gutter-sm">
                   <div class="flex flex-col gap-gutter-xs">
                     <span class="font-label text-label-sm text-text-muted">تخطيط</span>
-                    <h3 class="font-headline text-headline-sm">مراحل تشطيب الشقة بالترتيب</h3>
-                    <p class="font-body text-body-sm text-text-muted">الترتيب الصحيح من التأسيس لحد التشطيب النهائي.</p>
+                    <h3 class="font-headline text-headline-sm"><a href="blog/marahel-tashteeb-alshaqa.html" class="hover:text-cobalt-accent transition-colors">مراحل تشطيب الشقة بالترتيب</a></h3>
+                    <p class="font-body text-body-sm text-text-muted">الترتيب الصحيح من الطوب الأحمر لحد التسليم، وأخطاء الترتيب اللي بتكلّف فلوس.</p>
                   </div>
-                  <span class="font-label text-label-sm text-text-muted w-fit">قريبًا</span>
+                  <a href="blog/marahel-tashteeb-alshaqa.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-cobalt-accent w-fit">
+                    <span>اقرأ المقال</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+                  </a>
                 </div>
               </article>
             </div>
@@ -496,7 +556,7 @@ globalThis.tailwind.config = {
               <span class="text-[44px] leading-none font-normal text-[#202124] tabular-nums">5.0</span>
               <span class="flex flex-col gap-1"><span class="flex items-center gap-[2px]" role="img" aria-label="5 من 5 نجوم"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-5 h-5" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-5 h-5" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-5 h-5" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" class="w-5 h-5" fill="#FBBC04" aria-hidden="true"><path d="M12 17.3l6.18 3.7-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="text-[14px] text-[#70757A]">2 تقييم</span></span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="m-swipe grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
             <figure class="bg-white rounded-2xl border border-[#E0E0E0] p-5 md:p-6 flex flex-col gap-3 shadow-[0_1px_2px_rgba(60,64,67,.15)]" style="font-family:'IBM Plex Sans Arabic',Roboto,Arial,sans-serif">
               <figcaption class="flex items-center gap-3">
                 <span class="w-10 h-10 rounded-full flex items-center justify-center text-white text-[18px] font-medium shrink-0" style="background:#7B1FA2" aria-hidden="true">إ</span>
@@ -580,7 +640,24 @@ globalThis.tailwind.config = {
     </footer>
   </div>
 
+  <!-- MOBILE BOTTOM BAR -->
+  <div class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-stone-background/95 backdrop-blur border-t border-hairline-muted px-3 pt-2.5" style="padding-bottom:calc(10px + env(safe-area-inset-bottom))">
+    <div class="grid grid-cols-2 gap-2">
+      <a href="#calculator" class="h-12 inline-flex items-center justify-center gap-2 bg-cobalt-accent text-white font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calculate</span>احسب السعر</a>
+      <a href="https://wa.me/201029046766?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8" target="_blank" rel="noopener" class="h-12 inline-flex items-center justify-center gap-2 border border-ink-charcoal font-label text-label-lg">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>واتساب</a>
+    </div>
+  </div>
+
   <script>
+    (function () {
+      const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      function set(open) { menu.classList.toggle('hidden', !open); btn.setAttribute('aria-expanded', open); icon.textContent = open ? 'close' : 'menu'; }
+      btn.addEventListener('click', () => set(menu.classList.contains('hidden')));
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+    })();
     (function () {
       const LIMIT = 9;
       const items = [...document.querySelectorAll('.g-item')];
@@ -699,6 +776,7 @@ globalThis.tailwind.config = {
     animate('min', min);
     animate('max', max);
     $('perM').textContent = `${fmt(min / area)} – ${fmt(max / area)}`;
+    $('miniRange').textContent = `من ${fmt(min)} لـ ${fmt(max)} ج.م`;
     $('summary').textContent = `${LABELS.type[type]} · ${fmt(area)} م² · ${LABELS.state[state]} · ${tier.name} · ${LABELS.speed[speed]}`;
 
     $('legend').innerHTML = BREAKDOWN.map(b => `
@@ -726,6 +804,28 @@ globalThis.tailwind.config = {
   form.addEventListener('change', calc);
 
   calc();
+
+  // ---- Mobile: one question per screen ----
+  const steps = [...form.querySelectorAll('.c-step')];
+  const NAMES = ['المساحة', 'نوع الوحدة', 'حالة الوحدة', 'مستوى التشطيب', 'مدة التنفيذ'];
+  const prev = $('wizPrev'), next = $('wizNext');
+  let cur = 0;
+  function go(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((st, k) => st.classList.toggle('on', k === cur));
+    $('wizNum').textContent = cur + 1;
+    $('wizName').textContent = NAMES[cur];
+    $('wizBar').style.width = ((cur + 1) / steps.length * 100) + '%';
+    prev.classList.toggle('invisible', cur === 0);
+    next.textContent = cur === steps.length - 1 ? 'شوف السعر بالتفصيل' : 'التالي';
+    const top = form.getBoundingClientRect().top;
+    if (top < 90) window.scrollBy({ top: top - 100 });
+  }
+  next.addEventListener('click', () => {
+    if (cur === steps.length - 1) { window.scrollBy({ top: $('calcResult').getBoundingClientRect().top - 100, behavior: 'smooth' }); return; }
+    go(cur + 1);
+  });
+  prev.addEventListener('click', () => go(cur - 1));
 })();
 </script>
 <script>

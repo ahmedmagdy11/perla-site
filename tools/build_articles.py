@@ -18,16 +18,6 @@ SRC = os.path.join(ROOT, 'content', 'articles')
 OUT = os.path.join(MOCK, 'blog')
 SITE = 'https://perlaeg.com'
 
-# Image shown at the top of each article (same as its card on the front page).
-COVER = {
-    'takloft-tashteeb-shaqa-120-metr': ('office-03', 'تصميم شقة مودرن من تصميمات Perla'),
-    'asaar-tashteeb-alshoqaq': ('kitchen-01', 'تصميم مطبخ مودرن من تصميمات Perla'),
-}
-CATEGORY = {
-    'takloft-tashteeb-shaqa-120-metr': 'تكاليف وميزانية',
-    'asaar-tashteeb-alshoqaq': 'أسعار',
-}
-
 PROSE_CSS = '''
     .prose-ar { font-size: 17px; line-height: 1.95; color: #2A2826; }
     .prose-ar > * + * { margin-top: 1.1em; }
@@ -62,8 +52,13 @@ def read_index():
     def fix(part):
         part = re.sub(r'href="#([^"]*)"', lambda m: f'href="../index.html#{m.group(1)}"' if m.group(1) else 'href="../index.html"', part)
         return part.replace('src="brand/', 'src="../brand/').replace('src="images/', 'src="../images/')
+    a = s.index('  <!-- MOBILE BOTTOM BAR -->')
+    bar = s[a:s.index('  <script>', a)]
+    m = s.index("const btn = document.getElementById('menuBtn')")
+    menu = s[m:s.index('})();', m)]
+    extras = fix(bar) + '  <script>\n    (function () {\n      ' + menu + '})();\n  </script>\n'
     head = re.sub(r'<title>.*?</title>\n?', '', head, flags=re.S)
-    return head, fix(header), fix(footer)
+    return head, fix(header), fix(footer), extras
 
 
 def split_front(text):
@@ -82,7 +77,7 @@ def faq_pairs(body_md):
     return pairs
 
 
-def build(path, existing, head, header, footer):
+def build(path, existing, head, header, footer, extras):
     fm, body = split_front(open(path, encoding='utf-8').read())
     slug = fm['slug']
     body = re.sub(r'<!--.*?-->', '', body, flags=re.S).strip()
@@ -105,7 +100,7 @@ def build(path, existing, head, header, footer):
         return m.group(0)
     content = re.sub(r'<a href="([^"]+)">(.*?)</a>', link, content)
 
-    img, alt = COVER[slug]
+    img, alt = fm['cover'], fm['coverAlt']
     m = json.load(open(os.path.join(MOCK, 'images', 'work', 'manifest.json')))
     meta = {x['name']: x for x in m}[img]
     url = f'{SITE}/blog/{slug}'
@@ -117,7 +112,7 @@ def build(path, existing, head, header, footer):
          'image': f'{SITE}/images/work/{img}.webp', 'mainEntityOfPage': url},
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': SITE + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'المقالات', 'item': SITE + '/blog'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'المقالات', 'item': SITE + '/blog/'},
             {'@type': 'ListItem', 'position': 3, 'name': fm['h1'], 'item': url}]},
     ]
     if faqs:
@@ -141,7 +136,7 @@ def build(path, existing, head, header, footer):
   <style>{PROSE_CSS}  </style>
 </head>
 <body class="bg-stone-background text-on-stone-background font-body antialiased selection:bg-cobalt-accent selection:text-on-cobalt-accent">
-  <div class="min-h-screen flex flex-col">
+  <div class="min-h-screen flex flex-col pb-[76px] lg:pb-0">
 
 {header}
     <main class="flex-1">
@@ -149,11 +144,11 @@ def build(path, existing, head, header, footer):
       <article class="max-w-[760px] mx-auto px-gutter-lg py-gutter-xl lg:py-section flex flex-col gap-gutter-lg">
         <nav aria-label="مسار الصفحة" class="text-[13px] text-text-muted flex flex-wrap gap-2">
           <a href="../index.html" class="hover:text-cobalt-accent">الرئيسية</a><span aria-hidden="true">‹</span>
-          <a href="../index.html#articles" class="hover:text-cobalt-accent">المقالات</a><span aria-hidden="true">‹</span>
-          <span class="text-on-stone-background">{e(CATEGORY[slug])}</span>
+          <a href="index.html" class="hover:text-cobalt-accent">المقالات</a><span aria-hidden="true">‹</span>
+          <span class="text-on-stone-background">{e(fm['category'])}</span>
         </nav>
         <header class="flex flex-col gap-gutter-sm">
-          <span class="font-label text-label-sm text-text-muted">{e(CATEGORY[slug])} · {minutes} دقائق قراءة · آخر تحديث: <time datetime="{fm['dateModified']}">{fm['dateModified']}</time></span>
+          <span class="font-label text-label-sm text-text-muted">{e(fm['category'])} · {minutes} دقائق قراءة · آخر تحديث: <time datetime="{fm['dateModified']}">{fm['dateModified']}</time></span>
           <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg leading-[1.45] text-balance">{e(fm['h1'])}</h1>
         </header>
         <figure class="border border-hairline-muted overflow-hidden bg-stone-surface">
@@ -171,19 +166,72 @@ def build(path, existing, head, header, footer):
 
 {footer}
   </div>
-</body></html>
+{extras}</body></html>
 '''
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, f'{slug}.html'), 'w', encoding='utf-8').write(page)
-    return slug, len(faqs), minutes
+    return dict(slug=slug, title=fm['h1'], description=fm['description'], category=fm['category'], cover=img, alt=alt, minutes=minutes, faqs=len(faqs), date=str(fm['dateModified']))
+
+
+ORDER = ['asaar-tashteeb-alshoqaq', 'takloft-tashteeb-shaqa-120-metr', 'tashteeb-super-lux',
+         'asaar-taasees-alsabaka', 'marahel-tashteeb-alshaqa', 'nos-tashteeb']
+
+
+def build_index(posts, head, header, footer, extras):
+    e = html.escape
+    posts = sorted(posts, key=lambda p: ORDER.index(p['slug']) if p['slug'] in ORDER else 99)
+    cards = ''
+    for p in posts:
+        cards += f'''          <a href="{p['slug']}.html" class="group flex flex-col bg-white border border-hairline-muted hover:border-cobalt-accent transition-colors">
+            <img src="../images/work/{p['cover']}-sm.webp" alt="{e(p['alt'])}" loading="lazy" decoding="async" class="w-full h-48 object-cover block">
+            <span class="p-5 flex flex-col gap-2">
+              <span class="text-[13px] text-text-muted">{e(p['category'])} · {p['minutes']} دقائق قراءة</span>
+              <span class="font-headline text-[19px] leading-snug group-hover:text-cobalt-accent transition-colors">{e(p['title'])}</span>
+              <span class="text-[14px] leading-relaxed text-text-muted">{e(p['description'])}</span>
+            </span>
+          </a>
+'''
+    title = 'مقالات التشطيب | أسعار ونصايح التشطيب 2026 و2027 — Perla'
+    desc = 'دليل تشطيب الشقق من Perla: أسعار التشطيب 2026 و2027، تأسيس السباكة، السوبر لوكس، نص التشطيب، ومراحل التشطيب بالترتيب.'
+    page = f'''{head}  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <link rel="canonical" href="{SITE}/blog/">
+</head>
+<body class="bg-stone-background text-on-stone-background font-body antialiased selection:bg-cobalt-accent selection:text-on-cobalt-accent">
+  <div class="min-h-screen flex flex-col pb-[76px] lg:pb-0">
+
+{header}
+    <main class="flex-1">
+      <section class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
+        <nav aria-label="مسار الصفحة" class="text-[13px] text-text-muted flex gap-2"><a href="../index.html" class="hover:text-cobalt-accent">الرئيسية</a><span aria-hidden="true">‹</span><span class="text-on-stone-background">المقالات</span></nav>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-text-muted">دليل التشطيب</span>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg">مقالات التشطيب</h1>
+          <p class="text-body-md text-text-muted max-w-2xl">أسعار حقيقية ونصايح من شغلنا، علشان تعرف تشطّب شقتك صح من أول مرة.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+{cards}        </div>
+      </section>
+    </main>
+
+{footer}
+  </div>
+{extras}</body></html>
+'''
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
 
 
 def main():
-    head, header, footer = read_index()
+    head, header, footer, extras = read_index()
     files = sorted(f for f in os.listdir(SRC) if f.endswith('.md'))
     existing = {split_front(open(os.path.join(SRC, f), encoding='utf-8').read())[0]['slug'] for f in files}
+    posts = []
     for f in files:
-        print(build(os.path.join(SRC, f), existing, head, header, footer))
+        p = build(os.path.join(SRC, f), existing, head, header, footer, extras)
+        posts.append(p)
+        print(p['slug'], 'faqs:', p['faqs'], 'min:', p['minutes'])
+    build_index(posts, head, header, footer, extras)
+    print('index:', len(posts))
 
 
 if __name__ == '__main__':
