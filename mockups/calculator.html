@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>احسب سعر تشطيب شقتك — قُطْب</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cobalt: '#2B4BFF', 'cobalt-hover': '#2143F9', 'cobalt-soft': '#E6EAFF',
+            stone: '#F5F4F0', 'stone-2': '#E3E0D8', ink: '#15171C', 'ink-2': '#22252C',
+            hair: '#8F8B83', muted: '#615E57',
+          },
+          fontFamily: {
+            display: ['"Noto Kufi Arabic"', 'sans-serif'],
+            body: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    .chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip span { transition: background-color .12s, color .12s, border-color .12s; }
+    .chip input:checked + span { background: #15171C; color: #F5F4F0; border-color: #15171C; }
+    .chip input:focus-visible + span { outline: 2px solid #2B4BFF; outline-offset: 2px; }
+    .tier input:checked + div { border-color: #2B4BFF; box-shadow: inset 0 0 0 1px #2B4BFF; background: #fff; }
+    .tier input:checked + div .tier-dot { background: #2B4BFF; border-color: #2B4BFF; }
+    .tier input:focus-visible + div { outline: 2px solid #2B4BFF; outline-offset: 2px; }
+    input[type=range] { accent-color: #2B4BFF; }
+    input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .seg { transition: flex-basis .35s cubic-bezier(.2,0,0,1); }
+  </style>
+</head>
+<body class="bg-stone text-ink font-body antialiased">
+
+<section id="calculator" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
+
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <div>
+      <span class="text-[13px] text-muted">تقدير مبدئي فوري · مجاني</span>
+      <h2 class="font-display font-bold text-[28px] md:text-[40px] leading-tight mt-1">احسب سعر تشطيب شقتك</h2>
+    </div>
+    <p class="text-[15px] text-muted max-w-md">اختار مواصفات وحدتك، والرنج بيتحسب فورًا. السعر النهائي بيتحدد بعد معاينة مجانية في الموقع.</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 border border-hair/60 bg-stone-2/60">
+
+    <!-- INPUTS -->
+    <form id="calc" class="lg:col-span-7 p-6 md:p-10 flex flex-col gap-9" onsubmit="return false">
+
+      <!-- 01 Area -->
+      <fieldset class="flex flex-col gap-4">
+        <legend class="flex items-baseline gap-3 mb-4">
+          <span class="font-display text-[13px] text-cobalt tabular-nums">01</span>
+          <span class="font-display font-bold text-[18px]">المساحة</span>
+        </legend>
+        <div class="flex items-end gap-3">
+          <input id="area" type="number" inputmode="numeric" min="30" max="1000" value="140"
+                 aria-label="المساحة بالمتر المربع"
+                 class="w-40 bg-transparent border-0 border-b-2 border-ink p-0 pb-1 font-display font-bold text-[56px] leading-none tabular-nums focus:ring-0 focus:outline-none focus:border-cobalt">
+          <span class="text-[18px] text-muted pb-3">م²</span>
+        </div>
+        <input id="areaRange" type="range" min="30" max="400" step="5" value="140" aria-label="شريط المساحة" class="w-full">
+        <div class="flex flex-wrap gap-2" id="presets">
+          <button type="button" data-v="80"  class="preset px-3 py-1.5 border border-hair/70 text-[13px] tabular-nums hover:border-ink">80 م²</button>
+          <button type="button" data-v="100" class="preset px-3 py-1.5 border border-hair/70 text-[13px] tabular-nums hover:border-ink">100 م²</button>
+          <button type="button" data-v="150" class="preset px-3 py-1.5 border border-hair/70 text-[13px] tabular-nums hover:border-ink">150 م²</button>
+          <button type="button" data-v="200" class="preset px-3 py-1.5 border border-hair/70 text-[13px] tabular-nums hover:border-ink">200 م²</button>
+          <button type="button" data-v="300" class="preset px-3 py-1.5 border border-hair/70 text-[13px] tabular-nums hover:border-ink">300 م²</button>
+        </div>
+      </fieldset>
+
+      <!-- 02 Unit type -->
+      <fieldset>
+        <legend class="flex items-baseline gap-3 mb-4">
+          <span class="font-display text-[13px] text-cobalt tabular-nums">02</span>
+          <span class="font-display font-bold text-[18px]">نوع الوحدة</span>
+        </legend>
+        <div class="flex flex-wrap gap-2">
+          <label class="chip relative"><input type="radio" name="type" value="apartment" checked><span class="block px-4 py-2.5 border border-hair/70 text-[15px] cursor-pointer hover:border-ink">شقة</span></label>
+          <label class="chip relative"><input type="radio" name="type" value="duplex"><span class="block px-4 py-2.5 border border-hair/70 text-[15px] cursor-pointer hover:border-ink">دوبلكس</span></label>
+          <label class="chip relative"><input type="radio" name="type" value="villa"><span class="block px-4 py-2.5 border border-hair/70 text-[15px] cursor-pointer hover:border-ink">فيلا</span></label>
+          <label class="chip relative"><input type="radio" name="type" value="shop"><span class="block px-4 py-2.5 border border-hair/70 text-[15px] cursor-pointer hover:border-ink">محل</span></label>
+          <label class="chip relative"><input type="radio" name="type" value="clinic"><span class="block px-4 py-2.5 border border-hair/70 text-[15px] cursor-pointer hover:border-ink">عيادة</span></label>
+        </div>
+      </fieldset>
+
+      <!-- 03 Current state -->
+      <fieldset>
+        <legend class="flex items-baseline gap-3 mb-4">
+          <span class="font-display text-[13px] text-cobalt tabular-nums">03</span>
+          <span class="font-display font-bold text-[18px]">حالة الوحدة دلوقتي</span>
+        </legend>
+        <div class="grid grid-cols-3 border border-hair/70">
+          <label class="chip relative"><input type="radio" name="state" value="red_brick" checked><span class="block h-full px-3 py-3 text-center text-[15px] cursor-pointer border-l border-hair/70">طوب أحمر</span></label>
+          <label class="chip relative"><input type="radio" name="state" value="semi"><span class="block h-full px-3 py-3 text-center text-[15px] cursor-pointer border-l border-hair/70">نص تشطيب</span></label>
+          <label class="chip relative"><input type="radio" name="state" value="renovation"><span class="block h-full px-3 py-3 text-center text-[15px] cursor-pointer">تجديد</span></label>
+        </div>
+      </fieldset>
+
+      <!-- 04 Finishing level -->
+      <fieldset>
+        <legend class="flex items-baseline gap-3 mb-4">
+          <span class="font-display text-[13px] text-cobalt tabular-nums">04</span>
+          <span class="font-display font-bold text-[18px]">مستوى التشطيب</span>
+        </legend>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="tiers"></div>
+      </fieldset>
+
+      <!-- 05 Timeline -->
+      <fieldset>
+        <legend class="flex items-baseline gap-3 mb-4">
+          <span class="font-display text-[13px] text-cobalt tabular-nums">05</span>
+          <span class="font-display font-bold text-[18px]">مدة التنفيذ</span>
+        </legend>
+        <div class="grid grid-cols-2 border border-hair/70 max-w-md">
+          <label class="chip relative"><input type="radio" name="speed" value="normal" checked><span class="block px-3 py-3 text-center text-[15px] cursor-pointer border-l border-hair/70">عادي <span class="text-[12px] opacity-70">· 3–4 شهور</span></span></label>
+          <label class="chip relative"><input type="radio" name="speed" value="fast"><span class="block px-3 py-3 text-center text-[15px] cursor-pointer">مستعجل <span class="text-[12px] opacity-70">· +12%</span></span></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <!-- RESULT -->
+    <aside class="lg:col-span-5 bg-ink text-stone p-6 md:p-10 flex flex-col gap-8 lg:sticky lg:top-0 self-stretch" aria-live="polite">
+      <div>
+        <span class="text-[13px] text-hair">الرنج المتوقع</span>
+        <p id="summary" class="text-[14px] text-stone/70 mt-1"></p>
+      </div>
+
+      <div class="flex flex-col gap-5">
+        <div class="flex items-baseline justify-between gap-4 border-b border-white/10 pb-5">
+          <span class="text-[15px] text-hair">من</span>
+          <span class="font-display font-bold text-[34px] md:text-[44px] leading-none tabular-nums"><span id="min">0</span> <span class="text-[16px] font-body font-normal text-hair">ج.م</span></span>
+        </div>
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="text-[15px] text-hair">إلى</span>
+          <span class="font-display font-bold text-[34px] md:text-[44px] leading-none tabular-nums"><span id="max">0</span> <span class="text-[16px] font-body font-normal text-hair">ج.م</span></span>
+        </div>
+        <p class="text-[13px] text-hair">حوالي <span id="perM" class="text-stone tabular-nums"></span> ج.م للمتر</p>
+      </div>
+
+      <!-- Breakdown -->
+      <div class="flex flex-col gap-3">
+        <span class="text-[13px] text-hair">التوزيع التقريبي للتكلفة</span>
+        <div id="bar" class="flex h-2.5 w-full overflow-hidden gap-[2px]"></div>
+        <ul id="legend" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-[13px]"></ul>
+      </div>
+
+      <div class="mt-auto flex flex-col gap-3">
+        <a id="wa" href="#" target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2 px-6 py-4 bg-cobalt hover:bg-cobalt-hover text-white font-semibold text-[16px] transition-colors">
+          ابعت التفاصيل على واتساب واحجز معاينة مجانية
+        </a>
+        <p class="text-[12px] text-hair leading-relaxed">ده تقدير مبدئي حسب متوسط أسعار الخامات الحالية. السعر النهائي بيتحدد بعد المعاينة.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+(function () {
+  // ---- Placeholder pricing: replace with the real table from the owner ----
+  const WHATSAPP_NUMBER = '20XXXXXXXXXX';
+  const TIERS = [
+    { id: 'economic',  name: 'اقتصادي',   rate: 4200, note: 'خامات محلية عملية' },
+    { id: 'standard',  name: 'متوسط',     rate: 5500, note: 'توازن بين السعر والجودة' },
+    { id: 'super_lux', name: 'سوبر لوكس', rate: 7000, note: 'خامات مستوردة مختارة' },
+    { id: 'ultra_lux', name: 'ألترا لوكس', rate: 9800, note: 'تصميم وتفاصيل خاصة' },
+  ];
+  const STATE = { red_brick: 1.0, semi: 0.72, renovation: 1.15 };
+  const TYPE  = { apartment: 1.0, duplex: 1.08, villa: 1.15, shop: 0.95, clinic: 1.12 };
+  const SPEED = { normal: 1.0, fast: 1.12 };
+  const SPREAD = 0.13;
+  const BREAKDOWN = [
+    { name: 'كهرباء وسباكة',    pct: 22, color: '#2B4BFF' },
+    { name: 'محارة ودهانات',    pct: 25, color: '#8EA0FF' },
+    { name: 'أرضيات وحوائط',    pct: 28, color: '#F5F4F0' },
+    { name: 'أسقف وجبس',        pct: 10, color: '#8F8B83' },
+    { name: 'أبواب ومطبخ',      pct: 15, color: '#4A4E58' },
+  ];
+  const LABELS = {
+    type: { apartment: 'شقة', duplex: 'دوبلكس', villa: 'فيلا', shop: 'محل', clinic: 'عيادة' },
+    state: { red_brick: 'طوب أحمر', semi: 'نص تشطيب', renovation: 'تجديد' },
+    speed: { normal: 'عادي', fast: 'مستعجل' },
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const form = $('calc');
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+
+  // Tier cards
+  $('tiers').innerHTML = TIERS.map((t, i) => `
+    <label class="tier relative cursor-pointer">
+      <input type="radio" name="tier" value="${t.id}" class="absolute opacity-0" ${i === 2 ? 'checked' : ''}>
+      <div class="h-full border border-hair/70 p-4 flex flex-col gap-3 hover:border-ink transition-colors">
+        <span class="tier-dot w-3 h-3 border border-hair rounded-full"></span>
+        <span class="font-display font-bold text-[16px]">${t.name}</span>
+        <span class="text-[12px] text-muted leading-snug">${t.note}</span>
+        <span class="text-[13px] tabular-nums mt-auto">من ${fmt(t.rate * 0.87)} ج.م/م²</span>
+      </div>
+    </label>`).join('');
+
+  // Breakdown legend
+  $('bar').innerHTML = BREAKDOWN.map(b => `<div class="seg h-full" style="flex-basis:${b.pct}%;background:${b.color}"></div>`).join('');
+
+  // Animated numbers
+  const shown = { min: 0, max: 0 };
+  function animate(key, to) {
+    const from = shown[key], el = $(key), start = performance.now(), dur = 380;
+    shown[key] = to;
+    if (from === 0) { el.textContent = fmt(to); return; }
+    function step(now) {
+      const p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const round = (n) => Math.round(n / 10000) * 10000;
+
+  function calc() {
+    const data = new FormData(form);
+    let area = Number($('area').value);
+    if (!Number.isFinite(area) || area < 30) area = 30;
+    if (area > 1000) area = 1000;
+    const tier = TIERS.find(t => t.id === data.get('tier'));
+    const type = data.get('type'), state = data.get('state'), speed = data.get('speed');
+
+    const mid = area * tier.rate * STATE[state] * TYPE[type] * SPEED[speed];
+    const min = round(mid * (1 - SPREAD)), max = round(mid * (1 + SPREAD));
+
+    animate('min', min);
+    animate('max', max);
+    $('perM').textContent = `${fmt(min / area)} – ${fmt(max / area)}`;
+    $('summary').textContent = `${LABELS.type[type]} · ${fmt(area)} م² · ${LABELS.state[state]} · ${tier.name} · ${LABELS.speed[speed]}`;
+
+    $('legend').innerHTML = BREAKDOWN.map(b => `
+      <li class="flex items-center justify-between gap-3">
+        <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 inline-block" style="background:${b.color}"></span>${b.name}</span>
+        <span class="tabular-nums text-hair">${fmt(mid * b.pct / 100 / 1000)} ألف</span>
+      </li>`).join('');
+
+    const msg = `السلام عليكم، حسبت سعر التشطيب على موقع قُطْب:\n`
+      + `• النوع: ${LABELS.type[type]}\n• المساحة: ${fmt(area)} م²\n• الحالة: ${LABELS.state[state]}\n`
+      + `• المستوى: ${tier.name}\n• المدة: ${LABELS.speed[speed]}\n`
+      + `• الرنج: من ${fmt(min)} إلى ${fmt(max)} ج.م\n\nعايز أحجز معاينة مجانية.`;
+    $('wa').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  }
+
+  // Sync number input, slider and presets
+  function setArea(v, from) {
+    if (from !== 'num') $('area').value = v;
+    if (from !== 'range') $('areaRange').value = Math.min(400, Math.max(30, v));
+    calc();
+  }
+  $('area').addEventListener('input', e => setArea(Number(e.target.value), 'num'));
+  $('areaRange').addEventListener('input', e => setArea(Number(e.target.value), 'range'));
+  document.querySelectorAll('.preset').forEach(b => b.addEventListener('click', () => setArea(Number(b.dataset.v))));
+  form.addEventListener('change', calc);
+
+  calc();
+})();
+</script>
+</body>
+</html>

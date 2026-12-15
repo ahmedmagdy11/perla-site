@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cobalt-accent': '#0B3A82',
+        'on-cobalt-accent': '#FFFFFF',
+        'cobalt-hover': '#082C66',
+        'stone-background': '#F5F4F0',
+        'on-stone-background': '#15171C',
+        'stone-surface': '#E3E0D8',
+        'on-stone-surface': '#15171C',
+        'ink-charcoal': '#15171C',
+        'on-ink-charcoal': '#F5F4F0',
+        'hairline-muted': '#8F8B83',
+        'text-muted': '#615E57',
+        'surface-white': '#FFFFFF',
+        'on-surface-white': '#15171C',
+        cobalt: '#0B3A82', 'perla-light': '#A9C8F6', stone: '#F5F4F0', 'stone-2': '#E3E0D8', ink: '#15171C', hair: '#8F8B83', muted: '#615E57',
+      },
+      borderRadius: { 'none': '0px', 'DEFAULT': '0px', 'sm': '2px' },
+      spacing: {
+        'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px',
+        'gutter-xl': '32px', 'section': '80px', 'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'stat': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['72px', { lineHeight: '84px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-brand-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'stat-num': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'stat-num-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    html { scroll-behavior: smooth; }
+    
+    .chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip span { transition: background-color .12s, color .12s, border-color .12s; }
+    .chip input:checked + span { background: #15171C; color: #F5F4F0; border-color: #15171C; }
+    .chip input:focus-visible + span { outline: 2px solid #0B3A82; outline-offset: 2px; }
+    .tier input:checked + div { border-color: #0B3A82; box-shadow: inset 0 0 0 1px #0B3A82; background: #fff; }
+    .g-chip { padding: 6px 14px; border: 1px solid #C9C5BD; font-size: 13px; font-weight: 600; transition: background .2s, color .2s, border-color .2s; }
+    .g-chip:hover { border-color: #0B3A82; }
+    .g-chip.is-on { background: #0B3A82; border-color: #0B3A82; color: #fff; }
+    .g-item[hidden] { display: none; }
+    .tier input:checked + div .tier-dot { background: #0B3A82; border-color: #0B3A82; }
+    .tier input:focus-visible + div { outline: 2px solid #0B3A82; outline-offset: 2px; }
+    input[type=range] { accent-color: #0B3A82; }
+    input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .seg { transition: flex-basis .35s cubic-bezier(.2,0,0,1); }
+  
+  </style>
+  <title>أسعار تشطيب الشقق 2027 | سعر المتر لكل مستوى تشطيب</title>
+  <meta name="description" content="أسعار تشطيب الشقق 2027 في مصر: سعر المتر للتشطيب الاقتصادي والمتوسط والسوبر لوكس والألترا، وتكلفة شقة 100 و120 و150 متر، وإيه اللي بيغيّر السعر.">
+  <link rel="canonical" href="https://perlaeg.com/blog/asaar-tashteeb-alshoqaq">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="أسعار تشطيب الشقق 2027 | سعر المتر لكل مستوى تشطيب">
+  <meta property="og:description" content="أسعار تشطيب الشقق 2027 في مصر: سعر المتر للتشطيب الاقتصادي والمتوسط والسوبر لوكس والألترا، وتكلفة شقة 100 و120 و150 متر، وإيه اللي بيغيّر السعر.">
+  <meta property="og:url" content="https://perlaeg.com/blog/asaar-tashteeb-alshoqaq">
+  <meta property="og:image" content="https://perlaeg.com/images/work/kitchen-01.webp">
+  <meta property="og:locale" content="ar_EG">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "أسعار تشطيب الشقق في مصر 2027: سعر المتر من الاقتصادي للألترا سوبر لوكس", "description": "أسعار تشطيب الشقق 2027 في مصر: سعر المتر للتشطيب الاقتصادي والمتوسط والسوبر لوكس والألترا، وتكلفة شقة 100 و120 و150 متر، وإيه اللي بيغيّر السعر.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "ar-EG", "author": {"@type": "Organization", "name": "Perla Interior Finishing"}, "publisher": {"@type": "Organization", "name": "Perla Interior Finishing", "logo": {"@type": "ImageObject", "url": "https://perlaeg.com/brand/perla-logo-navy.png"}}, "image": "https://perlaeg.com/images/work/kitchen-01.webp", "mainEntityOfPage": "https://perlaeg.com/blog/asaar-tashteeb-alshoqaq"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://perlaeg.com/"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://perlaeg.com/blog"}, {"@type": "ListItem", "position": 3, "name": "أسعار تشطيب الشقق في مصر 2027: سعر المتر من الاقتصادي للألترا سوبر لوكس", "item": "https://perlaeg.com/blog/asaar-tashteeb-alshoqaq"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "متر التشطيب بكام في 2027؟", "acceptedAnswer": {"@type": "Answer", "text": "من حوالي 3,700 جنيه للمتر للاقتصادي، لحد أكتر من 11,000 للألترا سوبر لوكس. المتوسط في حدود 4,800 – 6,200 جنيه."}}, {"@type": "Question", "name": "تشطيب شقة 100 متر يكلف كام؟", "acceptedAnswer": {"@type": "Answer", "text": "في المستوى المتوسط حوالي 480 – 620 ألف جنيه، من غير الشبابيك والصحي والمطبخ."}}, {"@type": "Question", "name": "إيه أرخص طريقة لتشطيب شقة؟", "acceptedAnswer": {"@type": "Answer", "text": "التشطيب الاقتصادي بخامات محلية وتصميم بسيط. بس ماتوفّرش في التأسيس (الكهرباء والسباكة والعزل)، لأن مشاكله بتتصلّح بأضعاف."}}, {"@type": "Question", "name": "الفرق بين سوبر لوكس وألترا سوبر لوكس إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "السوبر لوكس خامات مستوردة مختارة وتفاصيل أكتر، أما الألترا فكل حاجة فيه بتتصمم مخصوص للشقة بخامات أعلى."}}, {"@type": "Question", "name": "التشطيب بياخد قد إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "شقة 120 متر مستوى متوسط بتاخد حوالي 3 شهور، والمدة بتزيد مع المساحة ومستوى التفاصيل."}}, {"@type": "Question", "name": "هل المعاينة بفلوس؟", "acceptedAnswer": {"@type": "Answer", "text": "عندنا المعاينة مجانية، وبعدها بنطلّعلك مقايسة بالبنود لكل مرحلة."}}]}</script>
+  <style>
+    .prose-ar { font-size: 17px; line-height: 1.95; color: #2A2826; }
+    .prose-ar > * + * { margin-top: 1.1em; }
+    .prose-ar h2 { font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.5; color: #141414; margin-top: 2.2em; padding-top: .9em; border-top: 1px solid #D9D5CC; }
+    .prose-ar h3 { font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.6; color: #141414; margin-top: 1.8em; }
+    .prose-ar a { color: #0B3A82; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .prose-ar a:hover { text-decoration-thickness: 2px; }
+    .prose-ar strong { color: #141414; font-weight: 700; }
+    .prose-ar ul, .prose-ar ol { padding-right: 1.3em; }
+    .prose-ar ul { list-style: disc; } .prose-ar ol { list-style: decimal; }
+    .prose-ar li + li { margin-top: .35em; }
+    .prose-ar li::marker { color: #0B3A82; }
+    .prose-ar blockquote { border-right: 3px solid #0B3A82; background: #ECEAE4; padding: 14px 18px; font-weight: 500; }
+    .prose-ar table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .prose-ar .tbl { overflow-x: auto; border: 1px solid #D9D5CC; background: #fff; }
+    .prose-ar th { background: #0B3A82; color: #fff; font-weight: 600; text-align: right; padding: 10px 14px; white-space: nowrap; }
+    .prose-ar td { padding: 10px 14px; border-top: 1px solid #E6E2DA; vertical-align: top; }
+    .prose-ar .nw { white-space: nowrap; }
+    @media (max-width: 640px) { .prose-ar table { font-size: 14px; } .prose-ar th, .prose-ar td { padding: 8px 10px; } }
+    .prose-ar em { color: #6B6760; font-size: 14px; font-style: normal; display: inline-block; }
+    .prose-ar hr { border: 0; border-top: 1px solid #D9D5CC; margin: 2.4em 0 1.4em; }
+    .prose-ar > p:first-child { font-size: 19px; line-height: 1.9; background: #fff; border: 1px solid #D9D5CC; padding: 18px 22px; }
+  </style>
+</head>
+<body class="bg-stone-background text-on-stone-background font-body antialiased selection:bg-cobalt-accent selection:text-on-cobalt-accent">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. HEADER -->
+    <header class="border-b border-hairline-muted bg-stone-background sticky top-0 z-30">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
+        <a href="../index.html" class="block" aria-label="Perla Interior Finishing — الرئيسية">
+          <img src="../brand/perla-logo-navy.png" alt="Perla — سيب التفاصيل علينا" class="h-16 md:h-20 w-auto block">
+        </a>
+        <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../index.html#services" class="font-label text-label-lg hover:text-cobalt-accent transition-colors">خدماتنا</a>
+          <a href="../index.html#projects" class="font-label text-label-lg hover:text-cobalt-accent transition-colors">أعمالنا</a>
+          <a href="../index.html#calculator" class="font-label text-label-lg hover:text-cobalt-accent transition-colors">احسب السعر</a>
+          <a href="../index.html#articles" class="font-label text-label-lg hover:text-cobalt-accent transition-colors">مقالات</a>
+          <a href="../index.html#contact" class="font-label text-label-lg hover:text-cobalt-accent transition-colors">تواصل</a>
+        </nav>
+        <a href="https://wa.me/201029046766?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-cobalt-accent text-on-cobalt-accent hover:bg-cobalt-hover transition-colors gap-2">
+          <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] shrink-0" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span class="font-label text-label-lg">واتساب</span>
+        </a>
+      </div>
+    </header>
+
+
+    <main class="flex-1">
+      <div class="bg-[#FFF4D6] border-b border-[#E8D9A8] text-[13px] text-[#6B5A1E] text-center px-4 py-2">نسخة معاينة: الأرقام في المقال لسه بتتراجع قبل النشر</div>
+      <article class="max-w-[760px] mx-auto px-gutter-lg py-gutter-xl lg:py-section flex flex-col gap-gutter-lg">
+        <nav aria-label="مسار الصفحة" class="text-[13px] text-text-muted flex flex-wrap gap-2">
+          <a href="../index.html" class="hover:text-cobalt-accent">الرئيسية</a><span aria-hidden="true">‹</span>
+          <a href="../index.html#articles" class="hover:text-cobalt-accent">المقالات</a><span aria-hidden="true">‹</span>
+          <span class="text-on-stone-background">أسعار</span>
+        </nav>
+        <header class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-text-muted">أسعار · 4 دقائق قراءة · آخر تحديث: <time datetime="2027-01-01">2027-01-01</time></span>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg leading-[1.45] text-balance">أسعار تشطيب الشقق في مصر 2027: سعر المتر من الاقتصادي للألترا سوبر لوكس</h1>
+        </header>
+        <figure class="border border-hairline-muted overflow-hidden bg-stone-surface">
+          <img src="../images/work/kitchen-01.webp" srcset="../images/work/kitchen-01-sm.webp 640w, ../images/work/kitchen-01.webp 1280w" sizes="(min-width:800px) 760px, 100vw" width="1280" height="938" alt="تصميم مطبخ مودرن من تصميمات Perla" fetchpriority="high" class="w-full h-[240px] md:h-[380px] object-cover block">
+        </figure>
+        <div class="prose-ar">
+<p><strong>باختصار:</strong> أسعار تشطيب الشقق في مصر سنة 2027 بتبدأ من حوالي <strong>3,700 جنيه للمتر</strong> للتشطيب الاقتصادي، وبتوصل لأكتر من <strong>11,000 جنيه للمتر</strong> للألترا سوبر لوكس. المستوى المتوسط، وهو الأكثر طلبًا، في حدود <strong>4,800 لـ 6,200 جنيه للمتر</strong>. الأسعار دي لشقة على الطوب الأحمر، من غير الشبابيك والأدوات الصحية والمطبخ والتشوين.</p>
+<blockquote>
+<p>احسب رينج شقتك في 30 ثانية: <a href="../index.html#calculator">حاسبة سعر التشطيب</a></p>
+</blockquote>
+<h2>سعر متر التشطيب حسب المستوى</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>مستوى التشطيب</th>
+<th>سعر المتر التقريبي</th>
+<th>يناسب مين</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>تشطيب اقتصادي</td>
+<td><span class="nw">3,700 – 4,700 جنيه</span></td>
+<td>شقة للإيجار، أو ميزانية محدودة</td>
+</tr>
+<tr>
+<td>تشطيب متوسط</td>
+<td><span class="nw">4,800 – 6,200 جنيه</span></td>
+<td>شقة سكن عملية بخامات كويسة</td>
+</tr>
+<tr>
+<td>تشطيب سوبر لوكس</td>
+<td><span class="nw">6,100 – 7,900 جنيه</span></td>
+<td>خامات مستوردة مختارة وتفاصيل أكتر</td>
+</tr>
+<tr>
+<td>ألترا سوبر لوكس</td>
+<td><span class="nw">8,500 – 11,000+ جنيه</span></td>
+<td>تصميم خاص وخامات عالية جدًا</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>الأسعار بتتغير مع أسعار الخامات كل شهر تقريبًا. بنحدّث المقال ده باستمرار، وآخر تحديث مكتوب فوق.</em></p>
+<h3>الفرق بين المستويات في كلمتين</h3>
+<ul>
+<li><strong>اقتصادي:</strong> خامات محلية عملية، سيراميك بدل بورسلين، دهانات عادية، جبس بورد بسيط أو من غيره.</li>
+<li><strong>متوسط:</strong> بورسلين محلي كويس، دهانات بجودة أعلى، جبس بورد في الريسبشن والطرقات.</li>
+<li><strong>سوبر لوكس:</strong> بورسلين مستورد، إضاءة مخفية، أبواب أحسن، وتفاصيل أكتر في التصميم.</li>
+<li><strong>ألترا سوبر لوكس:</strong> كل حاجة بتتصمم مخصوص: رخام، تجاليد خشب، إضاءة ذكية، تفاصيل يدوية.</li>
+</ul>
+<h2>تكلفة تشطيب شقة حسب المساحة (مستوى متوسط)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>المساحة</th>
+<th>التكلفة التقريبية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>شقة <span class="nw">80</span> متر</td>
+<td><span class="nw">385,000 – 495,000 جنيه</span></td>
+</tr>
+<tr>
+<td>شقة <span class="nw">100</span> متر</td>
+<td><span class="nw">480,000 – 620,000 جنيه</span></td>
+</tr>
+<tr>
+<td><a href="takloft-tashteeb-shaqa-120-metr.html">شقة 120 متر</a></td>
+<td><span class="nw">575,000 – 745,000 جنيه</span></td>
+</tr>
+<tr>
+<td>شقة <span class="nw">150</span> متر</td>
+<td><span class="nw">720,000 – 930,000 جنيه</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>عايز تشوف شقة 120 متر متفصصة بند بند؟ اقرأ <a href="takloft-tashteeb-shaqa-120-metr.html">تكلفة تشطيب شقة 120 متر</a>، فيها أرقام من مقايسة حقيقية.</p>
+<h2>التشطيب بيتقسم لـ 3 مراحل</h2>
+<p>علشان تفهم السعر رايح فين، لازم تعرف المراحل:</p>
+<ol>
+<li><strong>التأسيس:</strong> الكهرباء، والسباكة، والتكييف والتهوية، والمحارة. دي أهم مرحلة وأي توفير فيها بيتدفع بعدين.</li>
+<li><strong>الأرضيات والأسقف:</strong> الجبس بورد، والسيراميك والبورسلين.</li>
+<li><strong>التشطيب النهائي:</strong> النقاشة، والأبواب.</li>
+</ol>
+<p>في مثال شقة الـ 120 متر، <strong>التأسيس لوحده كان قرابة نص التكلفة</strong>. التفاصيل في مراحل تشطيب الشقة بالترتيب.</p>
+<h2>إيه اللي بيغيّر سعر التشطيب؟</h2>
+<h3>1. حالة الشقة</h3>
+<ul>
+<li><strong>على الطوب الأحمر:</strong> الأسعار اللي فوق محسوبة على الحالة دي.</li>
+<li><strong>نص تشطيب:</strong> أرخص، لأن جزء من التأسيس والمحارة متعمل. بس لازم نعاين الشغل الموجود الأول، لأن ساعات بيحتاج يتعاد.</li>
+<li><strong>تجديد شقة قديمة:</strong> أغلى، لأن فيه تكسير وشيل مخلفات قبل ما نبدأ.</li>
+</ul>
+<h3>2. نوع الوحدة</h3>
+<p>الفيلا والدوبلكس بيبقى فيهم سلالم وارتفاعات وتفاصيل أكتر، والعيادات محتاجة تأسيس خاص. علشان كده سعر المتر فيهم أعلى من الشقة العادية.</p>
+<h3>3. عدد الحمامات</h3>
+<p>كل حمام زيادة معناه سباكة وعزل وسيراميك وأدوات صحية زيادة. شقتين بنفس المساحة ممكن يفرقوا كتير لو واحدة فيها حمام والتانية فيها 3.</p>
+<h3>4. التصميم</h3>
+<p>الجبس بورد والإضاءة المخفية والتجاليد ووحدات الخشب بتزوّد التكلفة. التصميم الواضح من الأول بيوفّر فلوس، لأن التعديل في النص بيتدفع مرتين.</p>
+<h3>5. المدة</h3>
+<p>لو مستعجل، محتاجين عمالة أكتر في نفس الوقت، وده بيزوّد السعر.</p>
+<h2>إيه اللي مش داخل في سعر المتر؟</h2>
+<ul>
+<li>الشبابيك (ألوميتال أو upvc)</li>
+<li>الأدوات الصحية والخلاطات</li>
+<li>المطبخ</li>
+<li>التكييفات والأجهزة والفرش</li>
+<li>التشوين: نقل الخامات وطلوعها</li>
+</ul>
+<p>اسأل دايمًا الشركة: <strong>السعر ده شامل إيه بالظبط؟</strong> واطلب مقايسة مكتوبة بالبنود.</p>
+<h2>إزاي تختار شركة التشطيب؟</h2>
+<ul>
+<li><strong>مقايسة مكتوبة بالبنود،</strong> مش رقم إجمالي.</li>
+<li><strong>ضمان مكتوب</strong> على الشغل.</li>
+<li><strong>صور مشاريع حقيقية</strong> نفذتها الشركة.</li>
+<li><strong>دفع على مراحل</strong> مربوط بالتسليم.</li>
+<li><strong>ناس اتعاملت معاها قبل كده</strong> تسألهم.</li>
+</ul>
+<h2>أسئلة شائعة</h2>
+<h3>متر التشطيب بكام في 2027؟</h3>
+<p>من حوالي 3,700 جنيه للمتر للاقتصادي، لحد أكتر من 11,000 للألترا سوبر لوكس. المتوسط في حدود 4,800 – 6,200 جنيه.</p>
+<h3>تشطيب شقة 100 متر يكلف كام؟</h3>
+<p>في المستوى المتوسط حوالي 480 – 620 ألف جنيه، من غير الشبابيك والصحي والمطبخ.</p>
+<h3>إيه أرخص طريقة لتشطيب شقة؟</h3>
+<p>التشطيب الاقتصادي بخامات محلية وتصميم بسيط. بس ماتوفّرش في التأسيس (الكهرباء والسباكة والعزل)، لأن مشاكله بتتصلّح بأضعاف.</p>
+<h3>الفرق بين سوبر لوكس وألترا سوبر لوكس إيه؟</h3>
+<p>السوبر لوكس خامات مستوردة مختارة وتفاصيل أكتر، أما الألترا فكل حاجة فيه بتتصمم مخصوص للشقة بخامات أعلى.</p>
+<h3>التشطيب بياخد قد إيه؟</h3>
+<p>شقة 120 متر مستوى متوسط بتاخد حوالي 3 شهور، والمدة بتزيد مع المساحة ومستوى التفاصيل.</p>
+<h3>هل المعاينة بفلوس؟</h3>
+<p>عندنا المعاينة مجانية، وبعدها بنطلّعلك مقايسة بالبنود لكل مرحلة.</p>
+<hr />
+<p><strong>عايز سعر دقيق لشقتك؟</strong> بنشتغل في التجمع والرحاب ومدينتي وأكتوبر والشيخ زايد والمعادي ومصر الجديدة. <a href="https://wa.me/201029046766" target="_blank" rel="noopener">كلمنا على واتساب</a> والمعاينة مجانية.</p>
+        </div>
+        <a href="../index.html#calculator" class="mt-gutter-md flex items-center justify-between gap-gutter-md bg-cobalt-accent text-white px-gutter-lg py-gutter-md hover:bg-cobalt-hover transition-colors">
+          <span class="flex flex-col"><span class="font-headline text-[20px]">احسب سعر تشطيب شقتك</span><span class="text-[14px] text-perla-light">رينج تقريبي في 30 ثانية، مجانًا</span></span>
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+      </article>
+    </main>
+
+    <!-- 9. FOOTER -->
+    <footer id="contact" class="bg-cobalt-accent text-white">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-white/20">
+          <div class="md:col-span-5 flex flex-col items-start gap-gutter-sm">
+            <img src="../brand/perla-logo-white.png" alt="Perla — سيب التفاصيل علينا" class="h-24 md:h-28 w-auto block">
+            <p dir="ltr" class="font-label text-label-lg pt-gutter-sm">Perla Interior Finishing</p>
+          </div>
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm text-perla-light">تواصل معنا</span>
+            <div class="flex flex-col gap-gutter-sm font-body text-body-md">
+              <a href="tel:+201029046766" dir="ltr" class="tabular-nums text-right">010 2904 6766</a>
+              <span class="text-body-sm text-perla-light">واتساب أو مكالمة · المعاينة مجانية</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="https://wa.me/201029046766?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-perla-light text-cobalt-accent hover:bg-white font-label text-label-lg transition-colors gap-2"><svg viewBox="0 0 24 24" class="w-[18px] h-[18px] shrink-0" fill="#128C7E" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>تواصل على واتساب</span></a>
+            </div>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm text-perla-light">نطاق التنفيذ</span>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
+              <li>التجمع الأول والتالت والخامس</li>
+              <li>الرحاب ومدينتي</li>
+              <li>6 أكتوبر</li>
+              <li>الشيخ زايد</li>
+              <li>المعادي</li>
+              <li>مصر الجديدة</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md font-body text-body-sm text-perla-light">
+          <span dir="ltr">© 2026 Perla Interior Finishing</span>
+          <span>سيب التفاصيل علينا</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body></html>
