@@ -13,8 +13,9 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
   ld?: object[];
+  noindex?: boolean;
 }
-const { title, description, path, image = '/images/work/living-01.webp', type = 'website', ld = [] } = Astro.props;
+const { title, description, path, image = '/images/work/living-01.webp', type = 'website', ld = [], noindex = false } = Astro.props;
 const canonical = new URL(path, SITE).href;
 ---
 <!doctype html>
@@ -22,7 +23,7 @@ const canonical = new URL(path, SITE).href;
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  {!INDEXING && <meta name="robots" content="noindex, nofollow">}
+  {(!INDEXING || noindex) && <meta name="robots" content="noindex, nofollow">}
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
