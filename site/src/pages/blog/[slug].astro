@@ -1,0 +1,64 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { allArticles, faqPairs, readingMinutes, type Article } from '../../articles';
+import { SITE, BRAND } from '../../site';
+import images from '../../data/images.json';
+
+export async function getStaticPaths() {
+  return (await allArticles()).map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+const { article } = Astro.props as { article: Article };
+const d = article.data;
+const { Content } = await render(article);
+const img = images.find((x) => x.name === d.cover)!;
+const url = `${SITE}/blog/${article.id}/`;
+const faqs = faqPairs(article.body);
+const minutes = readingMinutes(article.body);
+const ld: object[] = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article', headline: d.h1, description: d.description,
+    datePublished: d.datePublished, dateModified: d.dateModified, inLanguage: 'ar-EG',
+    author: { '@type': 'Organization', name: BRAND, url: `${SITE}/` },
+    publisher: { '@type': 'Organization', name: BRAND, logo: { '@type': 'ImageObject', url: `${SITE}/brand/perla-logo-navy.png` } },
+    image: `${SITE}/images/work/${d.cover}.webp`, mainEntityOfPage: url,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'المقالات', item: `${SITE}/blog/` },
+      { '@type': 'ListItem', position: 3, name: d.h1, item: url },
+    ],
+  },
+];
+if (faqs.length) ld.push({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+});
+---
+<Base title={d.title} description={d.description} path={`/blog/${article.id}/`} image={`/images/work/${d.cover}.webp`} type="article" ld={ld}>
+  <main class="flex-1">
+    <div class="bg-[#FFF4D6] border-b border-[#E8D9A8] text-[13px] text-[#6B5A1E] text-center px-4 py-2">نسخة معاينة: الأرقام في المقال لسه بتتراجع قبل النشر</div>
+    <article class="max-w-[760px] mx-auto px-gutter-lg py-gutter-xl lg:py-section flex flex-col gap-gutter-lg">
+      <nav aria-label="مسار الصفحة" class="text-[13px] text-text-muted flex flex-wrap gap-2">
+        <a href="/" class="hover:text-cobalt-accent">الرئيسية</a><span aria-hidden="true">‹</span>
+        <a href="/blog/" class="hover:text-cobalt-accent">المقالات</a><span aria-hidden="true">‹</span>
+        <span class="text-on-stone-background">{d.category}</span>
+      </nav>
+      <header class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-text-muted">{d.category} · {minutes} دقائق قراءة · آخر تحديث: <time datetime={d.dateModified}>{d.dateModified}</time></span>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg leading-[1.45] text-balance">{d.h1}</h1>
+      </header>
+      <figure class="border border-hairline-muted overflow-hidden bg-stone-surface">
+        <img src={`/images/work/${d.cover}.webp`} srcset={`/images/work/${d.cover}-sm.webp ${img.sw}w, /images/work/${d.cover}.webp ${img.w}w`} sizes="(min-width:800px) 760px, 100vw" width={img.w} height={img.h} alt={d.coverAlt} fetchpriority="high" class="w-full h-[240px] md:h-[380px] object-cover block">
+      </figure>
+      <div class="prose-ar">
+        <Content />
+      </div>
+      <a href="/#calculator" class="mt-gutter-md flex items-center justify-between gap-gutter-md bg-cobalt-accent text-white px-gutter-lg py-gutter-md hover:bg-cobalt-hover transition-colors">
+        <span class="flex flex-col"><span class="font-headline text-[20px]">احسب سعر تشطيب شقتك</span><span class="text-[14px] text-perla-light">رينج تقريبي في 30 ثانية، مجانًا</span></span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+    </article>
+  </main>
+</Base>

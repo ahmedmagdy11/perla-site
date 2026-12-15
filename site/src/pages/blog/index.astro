@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allArticles, readingMinutes } from '../../articles';
+import { SITE } from '../../site';
+
+const posts = await allArticles();
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: 'المقالات', item: `${SITE}/blog/` },
+  ],
+}];
+---
+<Base title="مقالات التشطيب | أسعار ونصايح التشطيب 2026 و2027 — Perla" description="دليل تشطيب الشقق من Perla: أسعار التشطيب 2026 و2027، تأسيس السباكة، السوبر لوكس، نص التشطيب، ومراحل التشطيب بالترتيب." path="/blog/" ld={ld}>
+  <main class="flex-1">
+    <section class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
+      <nav aria-label="مسار الصفحة" class="text-[13px] text-text-muted flex gap-2"><a href="/" class="hover:text-cobalt-accent">الرئيسية</a><span aria-hidden="true">‹</span><span class="text-on-stone-background">المقالات</span></nav>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-text-muted">دليل التشطيب</span>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg">مقالات التشطيب</h1>
+        <p class="text-body-md text-text-muted max-w-2xl">أسعار حقيقية ونصايح من شغلنا، علشان تعرف تشطّب شقتك صح من أول مرة.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+        {posts.map((p) => (
+          <a href={`/blog/${p.id}/`} class="group flex flex-col bg-white border border-hairline-muted hover:border-cobalt-accent transition-colors">
+            <img src={`/images/work/${p.data.cover}-sm.webp`} alt={p.data.coverAlt} loading="lazy" decoding="async" class="w-full h-48 object-cover block">
+            <span class="p-5 flex flex-col gap-2">
+              <span class="text-[13px] text-text-muted">{p.data.category} · {readingMinutes(p.body)} دقائق قراءة</span>
+              <span class="font-headline text-[19px] leading-snug group-hover:text-cobalt-accent transition-colors">{p.data.h1}</span>
+              <span class="text-[14px] leading-relaxed text-text-muted">{p.data.description}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>

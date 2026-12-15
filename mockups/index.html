@@ -84,6 +84,27 @@ globalThis.tailwind.config = {
       #calc .c-step.on { animation: stepIn .25s ease; }
       @keyframes stepIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
     }
+    .tour-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; background: #000 center / cover no-repeat; }
+    .tour-slide::before { content: ''; position: absolute; inset: 0; backdrop-filter: blur(28px) brightness(.45); -webkit-backdrop-filter: blur(28px) brightness(.45); }
+    .tour-slide.on { opacity: 1; }
+    .tour-slide img { position: relative; width: 100%; height: 100%; object-fit: contain; transform-origin: center; will-change: transform; }
+    .tour-slide.on img { animation: var(--kb) 7s ease-in-out forwards; }
+    /* wide screens: whole room, slow push-in */
+    @keyframes kbIn  { from { transform: scale(1); } to { transform: scale(1.07); } }
+    @keyframes kbOut { from { transform: scale(1.07); } to { transform: scale(1); } }
+    /* tall screens (phones): fill the screen and pan across the whole room */
+    @media (max-aspect-ratio: 1/1) {
+      .tour-slide img { object-fit: cover; }
+      .tour-slide.on img { animation-name: var(--pan); animation-duration: 6.5s; }
+    }
+    @keyframes panRL { from { object-position: 100% 50%; } to { object-position: 0% 50%; } }
+    @keyframes panLR { from { object-position: 0% 50%; } to { object-position: 100% 50%; } }
+    @media (prefers-reduced-motion: reduce) { .tour-slide.on img { animation: none; } .tour-slide { transition: none; } }
+    .tour-strip { scrollbar-width: none; } .tour-strip::-webkit-scrollbar { display: none; }
+    .tour-thumb { flex: 0 0 auto; width: 84px; display: flex; flex-direction: column; gap: 4px; color: rgba(255,255,255,.7); font-size: 11px; text-align: center; opacity: .65; transition: opacity .2s; }
+    .tour-thumb img { width: 84px; height: 56px; object-fit: cover; border: 2px solid transparent; }
+    .tour-thumb.on { opacity: 1; color: #fff; } .tour-thumb.on img { border-color: #fff; }
+    #tourProg.run { transition: width linear; }
     .g-chip { padding: 6px 14px; border: 1px solid #C9C5BD; font-size: 13px; font-weight: 600; transition: background .2s, color .2s, border-color .2s; }
     .g-chip:hover { border-color: #0B3A82; }
     .g-chip.is-on { background: #0B3A82; border-color: #0B3A82; color: #fff; }
@@ -154,7 +175,10 @@ globalThis.tailwind.config = {
             </div>
           </div>
           <div class="lg:col-span-7 order-2">
-            <div class="border border-hairline-muted overflow-hidden bg-stone-surface">
+            <div class="relative border border-hairline-muted overflow-hidden bg-stone-surface">
+              <button type="button" id="tourOpen" class="absolute top-3 left-3 z-10 inline-flex items-center gap-2 pl-3 pr-3.5 h-10 bg-white/90 backdrop-blur text-ink-charcoal border border-white/60 shadow-[0_2px_10px_rgba(0,0,0,.15)] hover:bg-white transition-colors font-label text-[14px]" aria-label="جولة في الشقة: شوف الشقة كلها">
+                <span class="material-symbols-outlined text-[20px] text-cobalt-accent" aria-hidden="true">360</span>جولة في الشقة
+              </button>
               <img src="images/work/living-01.webp" srcset="images/work/living-01-sm.webp 640w, images/work/living-01.webp 1280w" sizes="(min-width:1024px) 58vw, 100vw" width="1280" height="938" alt="تصميم ريسبشن مودرن من تصميمات Perla" fetchpriority="high" class="w-full h-[240px] sm:h-[340px] md:h-[460px] lg:h-[540px] object-cover block">
             </div>
           </div>
@@ -640,6 +664,41 @@ globalThis.tailwind.config = {
     </footer>
   </div>
 
+  <!-- APARTMENT TOUR -->
+  <div id="tour" class="fixed inset-0 z-[120] bg-black hidden" role="dialog" aria-modal="true" aria-label="جولة في الشقة">
+    <div id="tourStage" class="absolute inset-0 overflow-hidden">
+      <div class="tour-slide" data-src="images/work/living-07.webp" data-name="المدخل"><img alt="المدخل — جولة في شقة من تصميمات Perla" decoding="async"></div>
+      <div class="tour-slide" data-src="images/work/living-06.webp" data-name="المدخل"><img alt="المدخل — جولة في شقة من تصميمات Perla" decoding="async"></div>
+      <div class="tour-slide" data-src="images/work/living-02.webp" data-name="الريسبشن"><img alt="الريسبشن — جولة في شقة من تصميمات Perla" decoding="async"></div>
+      <div class="tour-slide" data-src="images/work/living-01.webp" data-name="الريسبشن"><img alt="الريسبشن — جولة في شقة من تصميمات Perla" decoding="async"></div>
+      <div class="tour-slide" data-src="images/work/living-05.webp" data-name="ركن القراءة"><img alt="ركن القراءة — جولة في شقة من تصميمات Perla" decoding="async"></div>
+      <div class="tour-slide" data-src="images/work/living-03.webp" data-name="الريسبشن"><img alt="الريسبشن — جولة في شقة من تصميمات Perla" decoding="async"></div>
+      <div class="tour-slide" data-src="images/work/living-04.webp" data-name="الريسبشن"><img alt="الريسبشن — جولة في شقة من تصميمات Perla" decoding="async"></div>
+      <div class="tour-slide" data-src="images/work/living-09.webp" data-name="السفرة"><img alt="السفرة — جولة في شقة من تصميمات Perla" decoding="async"></div>
+      <div class="tour-slide" data-src="images/work/living-08.webp" data-name="البار"><img alt="البار — جولة في شقة من تصميمات Perla" decoding="async"></div>
+      <div class="tour-slide" data-src="images/work/kitchen-04.webp" data-name="المطبخ"><img alt="المطبخ — جولة في شقة من تصميمات Perla" decoding="async"></div>
+      <div class="tour-slide" data-src="images/work/kitchen-02.webp" data-name="المطبخ"><img alt="المطبخ — جولة في شقة من تصميمات Perla" decoding="async"></div>
+      <div class="tour-slide" data-src="images/work/kitchen-03.webp" data-name="المطبخ"><img alt="المطبخ — جولة في شقة من تصميمات Perla" decoding="async"></div>
+    </div>
+    <div class="absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 to-transparent px-4 md:px-8 pt-4 pb-10 flex items-start justify-between gap-4 text-white pointer-events-none">
+      <div class="flex flex-col">
+        <span class="text-[12px] tracking-[0.2em] text-white/70" dir="ltr">PERLA · 3D TOUR</span>
+        <span id="tourName" class="font-headline text-[22px] md:text-[28px] leading-tight"></span>
+        <span class="text-[13px] text-white/70"><span id="tourNum" class="tabular-nums"></span> من 12 · تصميم 3D</span>
+      </div>
+      <div class="flex gap-2 pointer-events-auto">
+        <button type="button" id="tourPlay" class="w-11 h-11 flex items-center justify-center bg-white/15 hover:bg-white/25 backdrop-blur" aria-label="إيقاف مؤقت"><span class="material-symbols-outlined" aria-hidden="true">pause</span></button>
+        <button type="button" id="tourClose" class="w-11 h-11 flex items-center justify-center bg-white/15 hover:bg-white/25 backdrop-blur" aria-label="إغلاق الجولة"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      </div>
+    </div>
+    <button type="button" id="tourPrev" class="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center bg-white/15 hover:bg-white/30 backdrop-blur text-white" aria-label="المكان اللي قبله"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
+    <button type="button" id="tourNext" class="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center bg-white/15 hover:bg-white/30 backdrop-blur text-white" aria-label="المكان اللي بعده"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></button>
+    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent pt-10 pb-4" style="padding-bottom:calc(16px + env(safe-area-inset-bottom))">
+      <div class="h-[3px] bg-white/20 mx-4 md:mx-8 mb-3"><div id="tourProg" class="h-full bg-white w-0"></div></div>
+      <div id="tourThumbs" class="flex gap-2 overflow-x-auto px-4 md:px-8 tour-strip"><button type="button" class="tour-thumb" data-i="0" aria-label="المدخل"><img src="images/work/living-07-sm.webp" alt="" loading="lazy"><span>المدخل</span></button><button type="button" class="tour-thumb" data-i="1" aria-label="المدخل"><img src="images/work/living-06-sm.webp" alt="" loading="lazy"><span>المدخل</span></button><button type="button" class="tour-thumb" data-i="2" aria-label="الريسبشن"><img src="images/work/living-02-sm.webp" alt="" loading="lazy"><span>الريسبشن</span></button><button type="button" class="tour-thumb" data-i="3" aria-label="الريسبشن"><img src="images/work/living-01-sm.webp" alt="" loading="lazy"><span>الريسبشن</span></button><button type="button" class="tour-thumb" data-i="4" aria-label="ركن القراءة"><img src="images/work/living-05-sm.webp" alt="" loading="lazy"><span>ركن القراءة</span></button><button type="button" class="tour-thumb" data-i="5" aria-label="الريسبشن"><img src="images/work/living-03-sm.webp" alt="" loading="lazy"><span>الريسبشن</span></button><button type="button" class="tour-thumb" data-i="6" aria-label="الريسبشن"><img src="images/work/living-04-sm.webp" alt="" loading="lazy"><span>الريسبشن</span></button><button type="button" class="tour-thumb" data-i="7" aria-label="السفرة"><img src="images/work/living-09-sm.webp" alt="" loading="lazy"><span>السفرة</span></button><button type="button" class="tour-thumb" data-i="8" aria-label="البار"><img src="images/work/living-08-sm.webp" alt="" loading="lazy"><span>البار</span></button><button type="button" class="tour-thumb" data-i="9" aria-label="المطبخ"><img src="images/work/kitchen-04-sm.webp" alt="" loading="lazy"><span>المطبخ</span></button><button type="button" class="tour-thumb" data-i="10" aria-label="المطبخ"><img src="images/work/kitchen-02-sm.webp" alt="" loading="lazy"><span>المطبخ</span></button><button type="button" class="tour-thumb" data-i="11" aria-label="المطبخ"><img src="images/work/kitchen-03-sm.webp" alt="" loading="lazy"><span>المطبخ</span></button></div>
+    </div>
+  </div>
+
   <!-- MOBILE BOTTOM BAR -->
   <div class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-stone-background/95 backdrop-blur border-t border-hairline-muted px-3 pt-2.5" style="padding-bottom:calc(10px + env(safe-area-inset-bottom))">
     <div class="grid grid-cols-2 gap-2">
@@ -657,6 +716,62 @@ globalThis.tailwind.config = {
       function set(open) { menu.classList.toggle('hidden', !open); btn.setAttribute('aria-expanded', open); icon.textContent = open ? 'close' : 'menu'; }
       btn.addEventListener('click', () => set(menu.classList.contains('hidden')));
       menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+    })();
+    (function () {
+      const tour = document.getElementById('tour'), slides = [...tour.querySelectorAll('.tour-slide')];
+      const thumbs = [...tour.querySelectorAll('.tour-thumb')], prog = document.getElementById('tourProg');
+      const playBtn = document.getElementById('tourPlay');
+      const KB = ['kbIn', 'kbOut'], PAN = ['panRL', 'panLR'], DUR = 6000;
+      let cur = -1, playing = true, timer = null;
+      const load = i => { const sl = slides[(i + slides.length) % slides.length]; if (!sl.querySelector('img').src) { sl.querySelector('img').src = sl.dataset.src; sl.style.backgroundImage = `url(${sl.dataset.src.replace('.webp', '-sm.webp')})`; } };
+      function show(i) {
+        i = (i + slides.length) % slides.length;
+        load(i); load(i + 1);
+        slides.forEach((sl, k) => sl.classList.toggle('on', k === i));
+        slides[i].style.setProperty('--kb', KB[i % KB.length]);
+        slides[i].style.setProperty('--pan', PAN[i % PAN.length]);
+        const img = slides[i].querySelector('img'); img.style.animation = 'none'; img.offsetHeight; img.style.animation = '';
+        thumbs.forEach((t, k) => t.classList.toggle('on', k === i));
+        thumbs[i].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+        document.getElementById('tourName').textContent = slides[i].dataset.name;
+        document.getElementById('tourNum').textContent = i + 1;
+        cur = i; schedule();
+      }
+      function schedule() {
+        clearTimeout(timer);
+        prog.classList.remove('run'); prog.style.transitionDuration = '0ms'; prog.style.width = '0'; prog.offsetWidth;
+        if (!playing) return;
+        prog.classList.add('run'); prog.style.transitionDuration = DUR + 'ms'; prog.style.width = '100%';
+        timer = setTimeout(() => show(cur + 1), DUR);
+      }
+      function setPlaying(p) {
+        playing = p;
+        playBtn.querySelector('span').textContent = p ? 'pause' : 'play_arrow';
+        playBtn.setAttribute('aria-label', p ? 'إيقاف مؤقت' : 'تشغيل');
+        schedule();
+      }
+      function open() { tour.classList.remove('hidden'); document.body.style.overflow = 'hidden'; playing = true; setPlaying(true); show(0); }
+      function close() { tour.classList.add('hidden'); document.body.style.overflow = ''; clearTimeout(timer); }
+      document.getElementById('tourOpen').addEventListener('click', open);
+      document.getElementById('tourClose').addEventListener('click', close);
+      document.getElementById('tourNext').addEventListener('click', () => show(cur + 1));
+      document.getElementById('tourPrev').addEventListener('click', () => show(cur - 1));
+      playBtn.addEventListener('click', () => setPlaying(!playing));
+      thumbs.forEach(t => t.addEventListener('click', () => show(Number(t.dataset.i))));
+      document.addEventListener('keydown', e => {
+        if (tour.classList.contains('hidden')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(cur + 1);
+        if (e.key === 'ArrowRight') show(cur - 1);
+        if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
+      });
+      let x0 = null;
+      const stage = document.getElementById('tourStage');
+      stage.addEventListener('pointerdown', e => { x0 = e.clientX; });
+      stage.addEventListener('pointerup', e => {
+        if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) show(dx > 0 ? cur + 1 : cur - 1);   // RTL: swipe right = next
+      });
     })();
     (function () {
       const LIMIT = 9;
